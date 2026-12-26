@@ -1,7 +1,7 @@
 {
   "name": "nodeflight",
   "displayName": "NodeFlight",
-  "description": "Syntax highlighting for NodeFlight project files and netlists",
+  "description": "Syntax highlighting and language server client for NodeFlight project files and netlists",
   "version": "0.1.0",
   "publisher": "pengi",
   "license": "GPL-3.0-or-later",
@@ -17,6 +17,21 @@
   "categories": [
     "Programming Languages"
   ],
+  "main": "./dist/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "The workspace settings nodeflight.server.path and nodeflight.server.args have no effect in an untrusted workspace.",
+      "restrictedConfigurations": [
+        "nodeflight.server.path",
+        "nodeflight.server.args"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Only syntax highlighting. The language server reads local files only."
+    }
+  },
   "contributes": {
     "languages": [
       {
@@ -63,18 +78,61 @@
         "scopeName": "source.nodeflight-netlist",
         "path": "./syntaxes/nodeflight-netlist.tmLanguage.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "nodeflight.restartServer",
+        "category": "NodeFlight",
+        "title": "Restart language server"
+      }
+    ],
+    "configuration": {
+      "title": "NodeFlight",
+      "properties": {
+        "nodeflight.server.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Language server: absolute path, or name of a program on `PATH`. Empty: `nflsp` on `PATH`."
+        },
+        "nodeflight.server.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine-overridable",
+          "markdownDescription": "Arguments of the language server."
+        },
+        "nodeflight.catalog": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "markdownDescription": "Catalog for files whose project names none: directory of an exported catalog, directory with description files, or description file. A relative path counts from the first workspace folder."
+        },
+        "nodeflight.target": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "markdownDescription": "Chip for description files, such as `stm32f722xe`, when no `board.nfboard` names it."
+        }
+      }
+    }
   },
   "scripts": {
-    "compile": "tsc --noEmit",
-    "lint": "eslint test",
-    "test": "node --test \"test/**/*.test.ts\""
+    "compile": "tsc --noEmit && node esbuild.mjs",
+    "lint": "eslint src test",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "vscode:prepublish": "tsc --noEmit && node esbuild.mjs --production"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/vscode": "~1.95.0",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
+    "vscode-languageclient": "^12.0.0",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.4.1"
   }

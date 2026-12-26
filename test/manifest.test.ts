@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { readJson, root } from "./grammar.ts";
-import { grammars, languages } from "./manifest.ts";
+import { capabilities, contributes, grammars, languages } from "./manifest.ts";
 
 test("contribution paths exist", () => {
   const paths = [...languages.map((language) => language.configuration), ...grammars.map((grammar) => grammar.path)];
@@ -30,4 +30,11 @@ test("scope names match the grammar files", () => {
     assert.equal(grammar.scopeName, `source.${grammar.language}`);
     assert.equal((readJson(grammar.path) as { scopeName: string }).scopeName, grammar.scopeName);
   }
+});
+
+test("untrusted workspaces cannot set the program that runs", () => {
+  const { supported, restrictedConfigurations } = capabilities.untrustedWorkspaces;
+  assert.equal(supported, "limited");
+  const program = Object.keys(contributes.configuration.properties).filter((name) => name.startsWith("nodeflight.server."));
+  assert.deepEqual(restrictedConfigurations, program);
 });
