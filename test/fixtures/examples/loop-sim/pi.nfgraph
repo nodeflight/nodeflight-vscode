@@ -1,0 +1,43 @@
+// PI controller from primitives, a graph of this project (not of a library)
+nodeflight-graph version=1
+doc "u = kp * e + ki * integral of e."
+
+schedule loop
+param kp type=float quantity="1" default=1.0 min=0.0 max=100.0 {
+    doc "Proportional gain."
+}
+param ki type=float quantity="1/time" default=0.0 min=0.0 max=1000.0 {
+    doc "Integral gain in 1/s."
+}
+inport e quantity="x" {
+    at 0 60
+    doc "Control error."
+}
+outport u from="sum.out" {
+    at 440 80
+    doc "Command."
+}
+
+block i module=int_f {
+    at 220 130
+    arg schedule=loop
+    input in from="i_gain.out"
+}
+block i_gain module=mul_f {
+    at 100 130
+    arg schedule=loop
+    input in_1 from="e"
+    input in_2 param=ki
+}
+block p module=mul_f {
+    at 100 50
+    arg schedule=loop
+    input in_1 from="e"
+    input in_2 param=kp
+}
+block sum module=add_f {
+    at 340 60
+    arg schedule=loop
+    input in_1 from="p.out"
+    input in_2 from="i.out"
+}

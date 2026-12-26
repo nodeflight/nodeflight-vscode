@@ -1,0 +1,29 @@
+# Compiled by nf 0.1.0 from servo-wave.nfproj; do not edit
+
+begin sensors 0.1
+
+sch gyro 4
+sch pid 3
+
+#@ origin servo-wave.nfhw peripheral=motion_cs
+per motion_cs gpio_d04 pin_d04
+#@ origin servo-wave.nfhw peripheral=motion_int
+per motion_int gpio_c00 pin_c00
+#@ origin servo-wave.nfhw peripheral=motion_spi
+per motion_spi spi4 pin_e02 pin_e06 pin_e05 dma_2_4 dma_2_3
+#@ origin servo-wave.nfhw peripheral=pwm2
+per pwm2 tim3_ch3 pin_b00 dma_none
+
+#@ origin system.nfgraph block=motion
+mod motion motion_mpu6500 motion_spi motion_cs motion_int gyro
+
+# Schedule gyro, 8000 Hz (from the MPU-6500), in execution order
+
+#@ origin system.nfgraph block=accel_map
+mod accel_map map_f gyro motion.accel_z -9.80665 9.80665 -1 1
+#@ origin system.nfgraph block=servo_2
+mod servo_2 servo pwm2 gyro accel_map.out
+#@ origin system.nfgraph block=decim
+mod decim sch_decim gyro pid 2 4000
+
+end sensors

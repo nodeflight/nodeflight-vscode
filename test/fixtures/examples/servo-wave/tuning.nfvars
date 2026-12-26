@@ -1,0 +1,5 @@
+// Tuning of servo_wave: the same generator as the bench, a smaller amplitude for the servo
+nodeflight-vars version=1
+
+value "gen/amp" 0.8
+value "gen/omega" 6.2831855

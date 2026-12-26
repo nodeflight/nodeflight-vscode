@@ -1,0 +1,6 @@
+nodeflight-vars version=1
+
+value "ctrl/ki" 4.0
+value "ctrl/kp" 2.0
+value "plant/gain" 2.0
+value "sensor/gain" 50.0

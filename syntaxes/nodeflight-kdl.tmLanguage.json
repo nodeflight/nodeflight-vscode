@@ -1,0 +1,422 @@
+{
+  "name": "NodeFlight KDL",
+  "scopeName": "source.nodeflight-kdl",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#node"
+    },
+    {
+      "include": "#rejected"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#literal"
+    },
+    {
+      "include": "#stray"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(//).*",
+      "name": "comment.line.double-slash.nodeflight-kdl",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.nodeflight-kdl"
+        }
+      }
+    },
+    "rejected": {
+      "patterns": [
+        {
+          "match": "/\\*|\\*/|/-",
+          "name": "invalid.illegal.nodeflight-kdl"
+        },
+        {
+          "match": "\\([^()\\n]*\\)?",
+          "name": "invalid.illegal.nodeflight-kdl"
+        },
+        {
+          "match": "#+\"[^\"\\n]*(?:\"#*)?",
+          "name": "invalid.illegal.nodeflight-kdl"
+        },
+        {
+          "match": "\"\"\"",
+          "name": "invalid.illegal.nodeflight-kdl"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "comment": "A separate rule for the missing quote keeps the string from reaching the next line.",
+          "match": "\"(?:[^\"\\\\\\n]|\\\\.)*\\\\?$",
+          "name": "string.quoted.double.nodeflight-kdl invalid.illegal.nodeflight-kdl"
+        },
+        {
+          "begin": "\"",
+          "end": "\"|$",
+          "name": "string.quoted.double.nodeflight-kdl",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.nodeflight-kdl"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.nodeflight-kdl"
+            }
+          },
+          "patterns": [
+            {
+              "match": "\\\\[\"\\\\nt]",
+              "name": "constant.character.escape.nodeflight-kdl"
+            },
+            {
+              "match": "\\\\.",
+              "name": "invalid.illegal.nodeflight-kdl"
+            }
+          ]
+        }
+      ]
+    },
+    "reference": {
+      "patterns": [
+        {
+          "match": "(\")([^\"\\\\.\\n]+)(\\.)([^\"\\\\\\n]+)(\")",
+          "captures": {
+            "0": {
+              "name": "string.quoted.double.nodeflight-kdl"
+            },
+            "1": {
+              "name": "punctuation.definition.string.begin.nodeflight-kdl"
+            },
+            "2": {
+              "name": "variable.other.object.nodeflight-kdl"
+            },
+            "3": {
+              "name": "punctuation.accessor.nodeflight-kdl"
+            },
+            "4": {
+              "name": "variable.other.enummember.nodeflight-kdl"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.nodeflight-kdl"
+            }
+          }
+        },
+        {
+          "match": "(\")([^\"\\\\.\\n]+)(\")",
+          "captures": {
+            "0": {
+              "name": "string.quoted.double.nodeflight-kdl"
+            },
+            "1": {
+              "name": "punctuation.definition.string.begin.nodeflight-kdl"
+            },
+            "2": {
+              "name": "variable.other.object.nodeflight-kdl"
+            },
+            "3": {
+              "name": "punctuation.definition.string.end.nodeflight-kdl"
+            }
+          }
+        }
+      ]
+    },
+    "literal": {
+      "patterns": [
+        {
+          "match": "[+-]?(?:0x[0-9a-fA-F]+|[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)(?![^\\s\\\\/(){};\\[\\]=\"#])",
+          "name": "constant.numeric.nodeflight-kdl"
+        },
+        {
+          "match": "#(?:true|false)(?![^\\s\\\\/(){};\\[\\]=\"#])",
+          "name": "constant.language.nodeflight-kdl"
+        },
+        {
+          "match": "#[^\\s\\\\/(){};\\[\\]=\"#]*",
+          "name": "invalid.illegal.nodeflight-kdl"
+        },
+        {
+          "match": "(?:true|false|null|inf|-inf|nan)(?![^\\s\\\\/(){};\\[\\]=\"#])",
+          "name": "invalid.illegal.nodeflight-kdl"
+        },
+        {
+          "match": "[+-]?\\.?[0-9][^\\s\\\\/(){};\\[\\]=\"#]*",
+          "name": "invalid.illegal.nodeflight-kdl"
+        }
+      ]
+    },
+    "stray": {
+      "match": "[\\\\/()\\[\\]=#]",
+      "name": "invalid.illegal.nodeflight-kdl"
+    },
+    "property": {
+      "patterns": [
+        {
+          "begin": "(from(?![^\\s\\\\/(){};\\[\\]=\"#]))[ \\t]*(=)[ \\t]*",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute-name.nodeflight-kdl"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.nodeflight-kdl"
+            }
+          },
+          "end": "(?!\\G)|(?=[;{}]|//)|$",
+          "patterns": [
+            {
+              "include": "#rejected"
+            },
+            {
+              "include": "#reference"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#literal"
+            },
+            {
+              "match": "[^\\s\\\\/(){};\\[\\]=\"#]+",
+              "name": "variable.parameter.nodeflight-kdl"
+            }
+          ]
+        },
+        {
+          "begin": "((?:module|type|kind|graph)(?![^\\s\\\\/(){};\\[\\]=\"#]))[ \\t]*(=)[ \\t]*",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute-name.nodeflight-kdl"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.nodeflight-kdl"
+            }
+          },
+          "end": "(?!\\G)|(?=[;{}]|//)|$",
+          "patterns": [
+            {
+              "include": "#rejected"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#literal"
+            },
+            {
+              "match": "[^\\s\\\\/(){};\\[\\]=\"#]+",
+              "name": "support.type.nodeflight-kdl"
+            }
+          ]
+        },
+        {
+          "begin": "(param(?![^\\s\\\\/(){};\\[\\]=\"#]))[ \\t]*(=)[ \\t]*",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute-name.nodeflight-kdl"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.nodeflight-kdl"
+            }
+          },
+          "end": "(?!\\G)|(?=[;{}]|//)|$",
+          "patterns": [
+            {
+              "include": "#rejected"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#literal"
+            },
+            {
+              "match": "[^\\s\\\\/(){};\\[\\]=\"#]+",
+              "name": "variable.parameter.nodeflight-kdl"
+            }
+          ]
+        },
+        {
+          "begin": "((?![+-]?\\.?[0-9])(?!(?:true|false|null|inf|-inf|nan)(?![^\\s\\\\/(){};\\[\\]=\"#]))[^\\s\\\\/(){};\\[\\]=\"#]+)[ \\t]*(=)[ \\t]*",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.other.attribute-name.nodeflight-kdl"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.nodeflight-kdl"
+            }
+          },
+          "end": "(?!\\G)|(?=[;{}]|//)|$",
+          "patterns": [
+            {
+              "include": "#rejected"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#literal"
+            },
+            {
+              "match": "[^\\s\\\\/(){};\\[\\]=\"#]+",
+              "name": "string.unquoted.nodeflight-kdl"
+            }
+          ]
+        }
+      ]
+    },
+    "entries": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#rejected"
+        },
+        {
+          "include": "#property"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#literal"
+        },
+        {
+          "match": "[^\\s\\\\/(){};\\[\\]=\"#]+",
+          "name": "string.unquoted.nodeflight-kdl"
+        },
+        {
+          "include": "#stray"
+        }
+      ]
+    },
+    "node": {
+      "patterns": [
+        {
+          "begin": "nodeflight-[^\\s\\\\/(){};\\[\\]=\"#]*",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.control.nodeflight-kdl"
+            }
+          },
+          "end": "(?=[;{}])|$",
+          "patterns": [
+            {
+              "include": "#entries"
+            }
+          ]
+        },
+        {
+          "begin": "(?:record|assert)(?![^\\s\\\\/(){};\\[\\]=\"#])",
+          "beginCaptures": {
+            "0": {
+              "name": "entity.name.tag.nodeflight-kdl"
+            }
+          },
+          "end": "(?=[;{}])|$",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#property"
+            },
+            {
+              "include": "#reference"
+            },
+            {
+              "include": "#entries"
+            }
+          ]
+        },
+        {
+          "begin": "(value)(?![^\\s\\\\/(){};\\[\\]=\"#])(?:[ \\t]+(?:((\")([^\"\\\\\\n]*)(\"))|((?![+-]?\\.?[0-9])(?!(?:true|false|null|inf|-inf|nan)(?![^\\s\\\\/(){};\\[\\]=\"#]))[^\\s\\\\/(){};\\[\\]=\"#]+)(?![^\\s\\\\/(){};\\[\\]=\"#])(?![ \\t]*=)))?",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.tag.nodeflight-kdl"
+            },
+            "2": {
+              "name": "string.quoted.double.nodeflight-kdl"
+            },
+            "3": {
+              "name": "punctuation.definition.string.begin.nodeflight-kdl"
+            },
+            "4": {
+              "name": "variable.parameter.nodeflight-kdl"
+            },
+            "5": {
+              "name": "punctuation.definition.string.end.nodeflight-kdl"
+            },
+            "6": {
+              "name": "variable.parameter.nodeflight-kdl"
+            }
+          },
+          "end": "(?=[;{}])|$",
+          "patterns": [
+            {
+              "include": "#entries"
+            }
+          ]
+        },
+        {
+          "begin": "((?:block|param|schedule|inport|outport|input|arg|output|module|peripheral|stage|library|graph|unit))(?![^\\s\\\\/(){};\\[\\]=\"#])(?:[ \\t]+((?![+-]?\\.?[0-9])(?!(?:true|false|null|inf|-inf|nan)(?![^\\s\\\\/(){};\\[\\]=\"#]))[^\\s\\\\/(){};\\[\\]=\"#]+)(?![^\\s\\\\/(){};\\[\\]=\"#])(?![ \\t]*=))?",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.tag.nodeflight-kdl"
+            },
+            "2": {
+              "name": "entity.name.function.nodeflight-kdl"
+            }
+          },
+          "end": "(?=[;{}])|$",
+          "patterns": [
+            {
+              "include": "#entries"
+            }
+          ]
+        },
+        {
+          "begin": "(?![+-]?\\.?[0-9])(?!(?:true|false|null|inf|-inf|nan)(?![^\\s\\\\/(){};\\[\\]=\"#]))[^\\s\\\\/(){};\\[\\]=\"#]+",
+          "beginCaptures": {
+            "0": {
+              "name": "entity.name.tag.nodeflight-kdl"
+            }
+          },
+          "end": "(?=[;{}])|$",
+          "patterns": [
+            {
+              "include": "#entries"
+            }
+          ]
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\{",
+          "name": "punctuation.section.block.begin.nodeflight-kdl"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.block.end.nodeflight-kdl"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.nodeflight-kdl"
+        }
+      ]
+    }
+  }
+}

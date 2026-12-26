@@ -1,0 +1,6 @@
+// Written by nfutil catalog import from nodeflight-fw out/nucleo-f746zg/catalog, do not edit
+nodeflight-catalog version=1
+deployment nucleo-f746zg
+target stm32f746xg
+format "0.1"
+firmware commit="e059299" build-id="5d0c9a1f3be8e2e6a0f4d1c27b8a90e3f1c4b2d7"

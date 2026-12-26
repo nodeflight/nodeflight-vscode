@@ -1,71 +1,62 @@
-# nfCode README
+# NodeFlight for VS Code
 
-This is the README for your extension "nfCode". After writing up a brief description, we recommend including the following sections.
+Registers the NodeFlight file kinds and highlights them. Diagnostics, completion and formatting come from the language server `nflsp`, which the extension does not include yet.
 
-## Features
+## File kinds
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+| Suffix | Content | Language |
+| - | - | - |
+| `.nfproj` | Project | `nodeflight-kdl` |
+| `.nflib` | Library | `nodeflight-kdl` |
+| `.nfgraph` | Graph | `nodeflight-kdl` |
+| `.nfhw` | Hardware assignment | `nodeflight-kdl` |
+| `.nfvars` | Tuning values | `nodeflight-kdl` |
+| `.nfscen` | Simulation scenario | `nodeflight-kdl` |
+| `.nfman` | Build manifest | `nodeflight-kdl` |
+| `.nfcat` | Catalog | `nodeflight-kdl` |
+| `.nfmod` | Module descriptions | `nodeflight-kdl` |
+| `.nfunits` | Units | `nodeflight-kdl` |
+| `.nfboard` | Board metadata | `nodeflight-kdl` |
+| `.nfperiph` | Peripheral types | `nodeflight-kdl` |
+| `.nfchip` | Hardware description | `nodeflight-kdl` |
+| `.nfnet` | Netlist | `nodeflight-netlist` |
 
-For example if there is an image subfolder under your extension project workspace:
+## Highlighting
 
-\!\[feature X\]\(images/feature-x.png\)
+- `nodeflight-kdl`: node names, declared names, properties, strings, numbers, `#true` and `#false`, `//` comments, and references to blocks and inports in `from=`, `record` and `assert`. Constructs outside the KDL subset of NodeFlight are marked as invalid.
+- `nodeflight-netlist`: instruction words, `#` comment lines, `#@` annotations, links, `@` parameter references, numbers and quoted parts of words.
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## Running from a checkout
 
-## Requirements
+```sh
+code --extensionDevelopmentPath=<absolute path of the checkout> <folder>
+```
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+In the checkout itself, the launch configuration "Run Extension" does the same.
 
-## Extension Settings
+## Files with other suffixes
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+Netlists with the suffix `.nfll` and the KDL files of `nodeflight-fw` with the suffix `.kdl` need an association in the settings of the workspace:
 
-For example:
+```json
+"files.associations": {
+  "*.nfll": "nodeflight-netlist",
+  "**/src/**/*.kdl": "nodeflight-kdl",
+  "**/deployments/**/*.kdl": "nodeflight-kdl"
+}
+```
 
-This extension contributes the following settings:
+## Development
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+```sh
+npm install
+npm run compile   # typechecks the tests
+npm run lint
+npm test          # tokenizes with the grammars, needs no VS Code
+```
 
-## Known Issues
+The copies of NodeFlight files in `test/fixtures/` serve as samples for the grammar tests.
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## Licence
 
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+GPL-3.0-or-later, see [LICENSE.md](LICENSE.md).

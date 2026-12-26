@@ -1,0 +1,6 @@
+// Tuning of bench_lib, by hierarchical name: <instance>/<parameter>
+nodeflight-vars version=1
+
+value "gen/amp" 1.0
+value "gen/omega" 6.2831855
+value "lp/gain" 10.0

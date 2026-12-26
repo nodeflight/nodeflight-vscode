@@ -1,0 +1,34 @@
+// Top graph of bench_lib: two library instances, the log blocks and the schedule sources
+nodeflight-graph version=1
+doc "Sine on slow (100 Hz) into a first-order low-pass on fast (1 kHz); both values go to the log."
+
+schedule fast priority=4
+schedule slow priority=2
+
+block fast_src module=sch_timer {
+    at 40 200
+    arg timer=bench_tim schedule=fast frequency=1000
+}
+block filt module=print_f {
+    at 400 50
+    arg schedule=slow every=10
+    input in from="lp.out"
+}
+block gen graph="wave/sine_gen" {
+    at 40 50
+    arg loop=slow
+}
+block lp graph="wave/lowpass1" {
+    at 200 50
+    arg loop=fast
+    input in from="gen.out"
+}
+block sine module=print_f {
+    at 200 120
+    arg schedule=slow every=10
+    input in from="gen.out"
+}
+block slow_src module=sch_decim {
+    at 140 200
+    arg schedule_in=fast schedule_out=slow decimation_factor=10 out_frequency=100
+}

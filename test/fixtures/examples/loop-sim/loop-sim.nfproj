@@ -1,0 +1,14 @@
+// Sketch for T9: a closed loop in simulation on the native target. Uses the simulation
+// modules sch_sim, sim_in and sim_out, which do not exist yet (F5); their arguments are guesses.
+nodeflight-project version=1
+name loop_sim
+doc "PI control of a first-order plant, with a measurement filter on the feedback path."
+
+catalog "catalog"
+top "system.nfgraph"
+tuning "tuning.nfvars"
+
+library wave path="lib/nf-wave" version="0.1"
+graph pi "pi.nfgraph"
+
+output dir="/ext/nf"

@@ -1,0 +1,44 @@
+# Compiled by nf 0.1.0 from bench-lib.nfproj; do not edit
+# Flattened: an instance gen of wave/sine_gen gives gen/ph, gen/sin, gen/amp, gen/add
+
+begin bench_lib 0.1
+
+sch fast 4
+sch slow 2
+
+#@ origin bench.nfhw peripheral=bench_tim
+per bench_tim tim4_ch1 pin_none dma_none
+
+#@ origin system.nfgraph block=fast_src
+mod fast_src sch_timer bench_tim fast 1000
+
+# Schedule fast, 1000 Hz, in execution order
+
+#@ origin nf-wave/lowpass1.nfgraph block=err instance=lp
+#@ feedback in_2 lp/int.out
+#@ rate in_1 gen/add.out slow 100 fast 1000
+mod lp/err sub_f fast gen/add.out lp/int.out
+#@ origin nf-wave/lowpass1.nfgraph block=rate instance=lp
+mod lp/rate mul_f fast lp/err.out @lp/gain
+#@ origin nf-wave/lowpass1.nfgraph block=int instance=lp
+mod lp/int int_f fast lp/rate.out
+#@ origin system.nfgraph block=slow_src
+mod slow_src sch_decim fast slow 10 100
+
+# Schedule slow, 100 Hz, in execution order
+
+#@ origin nf-wave/sine_gen.nfgraph block=ph instance=gen
+mod gen/ph int_wrap_f slow @gen/omega -3.1415927 3.1415927
+#@ origin nf-wave/sine_gen.nfgraph block=sin instance=gen
+mod gen/sin sin_f slow gen/ph.out
+#@ origin nf-wave/sine_gen.nfgraph block=amp instance=gen
+mod gen/amp mul_f slow gen/sin.out @gen/amp
+#@ origin nf-wave/sine_gen.nfgraph block=add instance=gen
+mod gen/add add_f slow gen/amp.out @gen/offset
+#@ origin system.nfgraph block=filt
+#@ rate in lp/int.out fast 1000 slow 100
+mod filt print_f slow lp/int.out 10
+#@ origin system.nfgraph block=sine
+mod sine print_f slow gen/add.out 10
+
+end bench_lib

@@ -1,0 +1,34 @@
+// Top graph of servo_wave: the hardware patch of the F722 test bed and one instance of wave/sine_gen
+nodeflight-graph version=1
+doc "Gyro schedule at 8 kHz from the MPU-6500, pid at 4 kHz decimated from it; servos on gyro."
+
+schedule gyro priority=4
+schedule pid priority=3
+
+block accel_map module=map_f {
+    at 200 160
+    arg schedule=gyro in_min=-9.80665 in_max=9.80665 out_min=-1.0 out_max=1.0
+    input in from="motion.accel_z"
+}
+block decim module=sch_decim {
+    at 40 300
+    arg schedule_in=gyro schedule_out=pid decimation_factor=2 out_frequency=4000
+}
+block gen graph="wave/sine_gen" {
+    at 200 280
+    arg loop=pid
+}
+block motion module=motion_mpu6500 {
+    at 40 60
+    arg spi=motion_spi cs=motion_cs int=motion_int schedule=gyro
+}
+block servo_1 module=servo {
+    at 340 280
+    arg pwm_out=pwm1 schedule=gyro
+    input value from="gen.out"
+}
+block servo_2 module=servo {
+    at 340 160
+    arg pwm_out=pwm2 schedule=gyro
+    input value from="accel_map.out"
+}

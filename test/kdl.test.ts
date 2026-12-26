@@ -1,0 +1,90 @@
+import { test } from "node:test";
+import { check, type Expectation } from "./grammar.ts";
+
+const comment = "comment.line.double-slash";
+const tag = "entity.name.tag";
+const declared = "entity.name.function";
+const key = "entity.other.attribute-name";
+const number = "constant.numeric";
+const string = "string.quoted.double";
+const bare = "string.unquoted";
+const object = "variable.other.object";
+const output = "variable.other.enummember";
+const parameter = "variable.parameter";
+const invalid = "invalid.illegal";
+
+const cases: [name: string, source: string, expected: Expectation[]][] = [
+  ["format node", "nodeflight-graph version=1", [
+    ["nodeflight-graph", "keyword.control"], ["version", key], ["=", "punctuation.separator.key-value"], ["1", number],
+  ]],
+  ["comments", '// a "b"\nat 1 2// c\ndoc "//" // d', [
+    ['// a "b"', `${comment} !string`], ["2", number], ["// c", comment],
+    ['"//"', `${string} !comment`], ["// d", comment],
+  ]],
+  ["position", "    at 40 380", [["at", tag], ["40", number], ["380", number]]],
+  ["number forms", "a -1 +2.5 2.5e-3 0x08000000 -0x1F", [
+    ["-1", number], ["+2.5", number], ["2.5e-3", number], ["0x08000000", number], ["-0x1F", number],
+  ]],
+  ["malformed numbers", "a 1_000 0b1 0o7 .5 1x", [
+    ["1_000", invalid], ["0b1", invalid], ["0o7", invalid], [".5", invalid], ["1x", invalid],
+  ]],
+  ["booleans", "a #true x=#false", [["#true", "constant.language"], ["#false", "constant.language"]]],
+  ["declared names", "block err module=sub_f {", [
+    ["block", tag], ["err", declared], ["module", key], ["sub_f", "support.type"], ["{", "punctuation.section.block.begin"],
+  ]],
+  ["property key is not a declared name", "arg schedule=loop", [
+    ["arg", tag], ["schedule", `${key} !entity.name`], ["loop", bare],
+  ]],
+  ["typed parameter", 'param gain type=float quantity="1/time"', [
+    ["param", tag], ["gain", declared], ["float", "support.type"], ['"1/time"', `${string} !variable`],
+  ]],
+  ["identifier characters", "deployment nucleo-f746zg\nunit µ.x_1", [
+    ["nucleo-f746zg", bare], ["unit", tag], ["µ.x_1", declared],
+  ]],
+  ["bare property values", "a kind=link graph=g param=gain other=abc", [
+    ["link", "support.type"], ["graph", key], ["g", "support.type"], ["param", key], ["gain", parameter], ["abc", bare],
+  ]],
+  ["spaces around equals", "a type = float", [["type", key], ["float", "support.type"]]],
+  ["strings and escapes", 'doc "a\\"b\\\\c\\n\\t\\x"', [
+    ['"', "punctuation.definition.string.begin"], ["a", string], ['\\"', "constant.character.escape"],
+    ["\\\\", "constant.character.escape"], ["\\n", "constant.character.escape"], ["\\t", "constant.character.escape"],
+    ["\\x", invalid], ['"', "punctuation.definition.string.end"],
+  ]],
+  ["unterminated string", 'doc "abc\nat 1', [['"abc', `${string} ${invalid}`], ["at", `${tag} !string`], ["1", number]]],
+  ["unterminated reference", 'input a from="x.y\nat 1', [['"x.y', invalid], ["at", `${tag} !string`]]],
+  ["reference with output", 'input in from="gen/ph.out"', [
+    ["input", tag], ["in", declared], ["from", key], ["gen/ph", object], [".", "punctuation.accessor"], ["out", output],
+  ]],
+  ["reference to inport", 'input in from="in"', [["input", tag], ["in", declared], ['"', string], ["in", object], ['"', "punctuation.definition.string.end"]]],
+  ["non-string references", "a from=2.0\nparam g from=omega", [["2.0", number], ["omega", parameter]]],
+  ["file names are not references", 'top "system.nfgraph"\nformat "0.1"', [
+    ['"system.nfgraph"', `${string} !variable`], ['"0.1"', `${string} !variable`],
+  ]],
+  ["record and assert", 'record "plant.out" "u"\nassert "ctrl.u" settle=0.02 note="a.b"', [
+    ["plant", object], ["out", output], ["u", object], ["ctrl", object], ["u", output], ["0.02", number],
+    ['"a.b"', `${string} !variable`],
+  ]],
+  ["value node", 'value "gen/amp" 1.0\nvalue gen_amp 1.0', [
+    ["value", tag], ["gen/amp", `${parameter} ${string}`], ["1.0", number], ["gen_amp", `${parameter} !entity`],
+  ]],
+  ["one-line children", "a { child x=1; other }\nb", [
+    ["a", tag], ["{", "punctuation.section.block.begin"], ["child", tag], ["x", key], [";", "punctuation.terminator"],
+    ["other", tag], ["}", "punctuation.section.block.end"], ["b", tag],
+  ]],
+  ["comment after brace", "output { // c\n    stage s\n}", [
+    ["output", tag], ["// c", comment], ["stage", tag], ["s", declared],
+  ]],
+  ["block comment marks only the delimiters", "/* a\nat 1 */", [["/*", invalid], ["at", `!${invalid}`], ["*/", invalid]]],
+  ["slashdash and type annotation", "a /-b (u8)1", [["/-", invalid], ["(u8)", invalid]]],
+  ["line continuation", "a 1 \\\nb", [["\\", invalid], ["b", tag]]],
+  ["raw and multi-line strings", 'a #"x"# """', [['#"x"#', invalid], ['"""', invalid]]],
+  ["keywords", "a #null #inf true false null inf -inf nan x=true", [
+    ["#null", invalid], ["#inf", invalid], ["true", invalid], ["false", invalid], ["null", invalid],
+    ["inf", invalid], ["-inf", invalid], ["nan", invalid], ["true", invalid],
+  ]],
+  ["reserved prefix is an identifier", "a nanometre infix", [["nanometre", bare], ["infix", bare]]],
+];
+
+for (const [name, source, expected] of cases) {
+  test(name, () => check("nodeflight-kdl", source, expected));
+}

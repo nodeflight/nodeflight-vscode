@@ -1,0 +1,9 @@
+// Hardware assignment of the NUCLEO-F722ZE test bed, wiring in lab/README.md
+nodeflight-hw version=1
+doc "MPU-6500 on SPI4, servos on TIM2 CH1 (PA0) and TIM3 CH3 (PB0)."
+
+peripheral motion_cs instance=gpio_d04 pin=pin_d04
+peripheral motion_int instance=gpio_c00 pin=pin_c00
+peripheral motion_spi instance=spi4 pin_sck=pin_e02 pin_mosi=pin_e06 pin_miso=pin_e05 dma_tx=dma_2_4 dma_rx=dma_2_3
+peripheral pwm1 instance=tim2_ch1 pin=pin_a00
+peripheral pwm2 instance=tim3_ch3 pin=pin_b00

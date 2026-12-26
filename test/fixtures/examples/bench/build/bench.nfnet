@@ -1,0 +1,49 @@
+# Compiled by nf 0.1.0 from bench.nfproj; do not edit
+
+begin bench 0.1
+
+sch fast 4
+sch slow 2
+
+#@ origin bench.nfhw peripheral=bench_tim
+per bench_tim tim4_ch1 pin_none dma_none
+
+#@ origin system.nfgraph block=fast_src
+mod fast_src sch_timer bench_tim fast 1000
+
+# Schedule fast, 1000 Hz, in execution order
+
+#@ origin system.nfgraph block=tf
+mod tf time_diff_f fast
+#@ origin system.nfgraph block=tf_us
+mod tf_us mul_f fast tf.out @tf_scale
+#@ origin system.nfgraph block=dt
+mod dt print_f fast tf_us.out 1000
+#@ origin system.nfgraph block=lp_err
+#@ feedback in_2 lp.out
+#@ rate in_1 gen.out slow 100 fast 1000
+mod lp_err sub_f fast gen.out lp.out
+#@ origin system.nfgraph block=lp_rate
+mod lp_rate mul_f fast lp_err.out @lp_gain
+#@ origin system.nfgraph block=lp
+mod lp int_f fast lp_rate.out
+#@ origin system.nfgraph block=slow_src
+mod slow_src sch_decim fast slow 10 100
+
+# Schedule slow, 100 Hz, in execution order
+
+#@ origin system.nfgraph block=gen_ph
+mod gen_ph int_wrap_f slow @gen_omega -3.1415927 3.1415927
+#@ origin system.nfgraph block=gen_sin
+mod gen_sin sin_f slow gen_ph.out
+#@ origin system.nfgraph block=gen_amp_m
+mod gen_amp_m mul_f slow gen_sin.out @gen_amp
+#@ origin system.nfgraph block=gen
+mod gen add_f slow gen_amp_m.out @gen_offset
+#@ origin system.nfgraph block=filt
+#@ rate in lp.out fast 1000 slow 100
+mod filt print_f slow lp.out 10
+#@ origin system.nfgraph block=sine
+mod sine print_f slow gen.out 10
+
+end bench

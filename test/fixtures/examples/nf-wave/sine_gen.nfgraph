@@ -1,0 +1,43 @@
+// Sine generator from primitives: a wrapped phase, its sine, an amplitude and an offset
+nodeflight-graph version=1
+doc "out = offset + amp * sin(phase), with the phase integrated from omega and wrapped into [-pi, pi), so the single-precision sine keeps its accuracy however long it runs."
+
+schedule loop {
+    doc "Schedule that runs the generator. Its nominal period is the integration step of the phase."
+}
+param omega type=float quantity="angle/time" default=6.2831855 min=-1000.0 max=1000.0 {
+    doc "Angular frequency in rad/s; 2 pi is 1 Hz."
+}
+param amp type=float quantity="1" default=1.0 min=-100.0 max=100.0 {
+    doc "Amplitude."
+}
+param offset type=float quantity="1" default=0.0 min=-100.0 max=100.0 {
+    doc "Offset."
+}
+outport out from="add.out" {
+    at 460 50
+    doc "The sine, from the last run of loop."
+}
+
+block add module=add_f {
+    at 340 40
+    arg schedule=loop
+    input in_1 from="amp.out"
+    input in_2 param=offset
+}
+block amp module=mul_f {
+    at 240 40
+    arg schedule=loop
+    input in_1 from="sin.out"
+    input in_2 param=amp
+}
+block ph module=int_wrap_f {
+    at 40 40
+    arg schedule=loop min=-3.1415927 max=3.1415927
+    input in param=omega
+}
+block sin module=sin_f {
+    at 140 40
+    arg schedule=loop
+    input in from="ph.out"
+}

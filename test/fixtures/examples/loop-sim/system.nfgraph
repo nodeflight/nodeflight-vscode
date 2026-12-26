@@ -1,0 +1,47 @@
+// Closed loop: setpoint, error, PI, plant; the plant output returns through a filter drawn right to left
+nodeflight-graph version=1
+doc "Test bench of a PI loop. The plant and the measurement filter are instances of wave/lowpass1."
+
+schedule loop priority=4
+
+block clock module=sch_sim {
+    at 40 300
+    arg schedule=loop frequency=1000
+}
+block ctrl graph="pi" {
+    at 260 70
+    arg loop=loop
+    input e from="err.out"
+}
+block err module=sub_f {
+    at 140 60
+    arg schedule=loop
+    input in_1 from="setpoint.out"
+    input in_2 from="sensor.out" {
+        via 120 200
+        via 120 100
+    }
+}
+block plant graph="wave/lowpass1" {
+    at 380 70
+    arg loop=loop
+    input in from="ctrl.u"
+}
+block probe module=sim_out {
+    at 540 70
+    arg schedule=loop name=plant
+    input in from="plant.out"
+}
+// Measurement filter on the feedback path: faces left, its input on the right side
+block sensor graph="wave/lowpass1" {
+    at 380 180 orient=left
+    arg loop=loop
+    input in from="plant.out" {
+        via 480 90
+        via 480 200
+    }
+}
+block setpoint module=sim_in {
+    at 40 60
+    arg schedule=loop name=setpoint
+}

@@ -1,0 +1,8 @@
+// Library of signal generators and filters, used as a git submodule
+nodeflight-library version=1
+name wave
+version "0.1.0"
+doc "Signal generators and filters built from the NodeFlight primitives. No hardware blocks."
+
+graph lowpass1 "lowpass1.nfgraph"
+graph sine_gen "sine_gen.nfgraph"

@@ -1,0 +1,20 @@
+// NUCLEO-F722ZE test bed: the sine generator of the library wave on servo 1, the accelerometer on servo 2
+nodeflight-project version=1
+name servo_wave
+doc "Servo 1 follows a 1 Hz sine from the library wave, servo 2 the z acceleration of the MPU-6500."
+
+catalog "catalog"
+top "system.nfgraph"
+hardware "servo-wave.nfhw"
+tuning "tuning.nfvars"
+
+library wave path="lib/nf-wave" version="0.1"
+
+// Stages in the order of their criticality (D5.5, T4): sensors starts first and keeps running
+// when wave fails to load. A top-level block not named here belongs to the first stage.
+output dir="/ext/nf" {
+    stage sensors
+    stage wave {
+        include gen servo_1
+    }
+}

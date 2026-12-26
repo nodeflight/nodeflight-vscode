@@ -1,9 +1,6 @@
-# Change Log
+# Changelog
 
-All notable changes to the "nfCode" extension will be documented in this file.
+## 0.1.0 (unreleased)
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
-
-## [Unreleased]
-
-- Initial release
+- Languages `nodeflight-kdl` and `nodeflight-netlist` with TextMate grammars and language configurations.
+- Removes the `*.nfnodes` editor.

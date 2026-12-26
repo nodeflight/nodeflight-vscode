@@ -1,0 +1,15 @@
+# Compiled by nf 0.1.0 from bench.nfproj; do not edit
+# Values from tuning.nfvars, else the default of the declaration
+
+begin vars 0.1
+#@ origin system.nfgraph param=gen_amp
+var gen_amp float 1 -100 100
+#@ origin system.nfgraph param=gen_offset
+var gen_offset float 0 -100 100
+#@ origin system.nfgraph param=gen_omega
+var gen_omega float 6.2831855 -1000 1000
+#@ origin system.nfgraph param=lp_gain
+var lp_gain float 10 0 500
+#@ origin system.nfgraph param=tf_scale
+var tf_scale float 1000000
+end vars

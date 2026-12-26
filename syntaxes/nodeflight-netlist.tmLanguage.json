@@ -1,0 +1,317 @@
+{
+  "name": "NodeFlight netlist",
+  "scopeName": "source.nodeflight-netlist",
+  "patterns": [
+    {
+      "include": "#annotation"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#instruction"
+    }
+  ],
+  "repository": {
+    "number": {
+      "match": "-?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?= |$)",
+      "name": "constant.numeric.nodeflight-netlist"
+    },
+    "link": {
+      "match": "(?![+-]?[0-9]*\\.[0-9])([^ \".\\n]+)(\\.)([^ \"\\n]+)(?= |$)",
+      "captures": {
+        "1": {
+          "name": "variable.other.object.nodeflight-netlist"
+        },
+        "2": {
+          "name": "punctuation.accessor.nodeflight-netlist"
+        },
+        "3": {
+          "name": "variable.other.enummember.nodeflight-netlist"
+        }
+      }
+    },
+    "quoted": {
+      "match": "\"[^\"\\n]*\"?",
+      "name": "string.quoted.double.nodeflight-netlist"
+    },
+    "argument": {
+      "patterns": [
+        {
+          "match": "(@)([^ \"\\n]+)(?= |$)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.nodeflight-netlist"
+            },
+            "2": {
+              "name": "variable.parameter.nodeflight-netlist"
+            }
+          }
+        },
+        {
+          "match": "(?:-|true|false)(?= |$)",
+          "name": "constant.language.nodeflight-netlist"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#link"
+        },
+        {
+          "include": "#quoted"
+        },
+        {
+          "match": "[^ \"\\n]+",
+          "name": "variable.other.readwrite.nodeflight-netlist"
+        }
+      ]
+    },
+    "name": {
+      "patterns": [
+        {
+          "match": "-$",
+          "name": "constant.language.nodeflight-netlist"
+        },
+        {
+          "match": ".+",
+          "name": "entity.name.function.nodeflight-netlist"
+        }
+      ]
+    },
+    "instruction": {
+      "patterns": [
+        {
+          "begin": "^ *(begin)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$)(?: +([0-9]+\\.[0-9]+)(?= |$))?)?",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.nodeflight-netlist"
+            },
+            "2": {
+              "name": "entity.name.section.nodeflight-netlist"
+            },
+            "3": {
+              "name": "constant.numeric.nodeflight-netlist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#argument"
+            }
+          ]
+        },
+        {
+          "begin": "^ *(end)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$))?",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.nodeflight-netlist"
+            },
+            "2": {
+              "name": "entity.name.section.nodeflight-netlist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#argument"
+            }
+          ]
+        },
+        {
+          "begin": "^ *(per)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$))?)?",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.nodeflight-netlist"
+            },
+            "2": {
+              "name": "entity.name.function.nodeflight-netlist"
+            },
+            "3": {
+              "name": "support.type.nodeflight-netlist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "match": "(?:pin_none|dma_none)(?= |$)",
+              "name": "constant.language.nodeflight-netlist"
+            },
+            {
+              "include": "#quoted"
+            },
+            {
+              "match": "[^ \"\\n]+",
+              "name": "support.constant.nodeflight-netlist"
+            }
+          ]
+        },
+        {
+          "begin": "^ *(sch)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$)(?: +(-?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+))(?= |$))?)?",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.nodeflight-netlist"
+            },
+            "2": {
+              "name": "entity.name.function.nodeflight-netlist"
+            },
+            "3": {
+              "name": "constant.numeric.nodeflight-netlist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#argument"
+            }
+          ]
+        },
+        {
+          "begin": "^ *(mod)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$))?)?",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.nodeflight-netlist"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#name"
+                }
+              ]
+            },
+            "3": {
+              "name": "support.type.nodeflight-netlist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#argument"
+            }
+          ]
+        },
+        {
+          "begin": "^ *(var)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$)(?: +((?:[^ \"\\n]|\"[^\"\\n]*\"?)+)(?= |$))?)?",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.nodeflight-netlist"
+            },
+            "2": {
+              "name": "entity.name.function.nodeflight-netlist"
+            },
+            "3": {
+              "name": "storage.type.nodeflight-netlist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#argument"
+            }
+          ]
+        },
+        {
+          "begin": "^ *(inc)(?= |$)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.nodeflight-netlist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#quoted"
+            },
+            {
+              "match": "[^ \"\\n]+",
+              "name": "string.unquoted.nodeflight-netlist"
+            }
+          ]
+        }
+      ]
+    },
+    "keyvalue": {
+      "match": "([^ =\"\\n]+)(=)([^ \\n]*)",
+      "captures": {
+        "1": {
+          "name": "entity.other.attribute-name.nodeflight-netlist"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.nodeflight-netlist"
+        },
+        "3": {
+          "name": "string.unquoted.nodeflight-netlist"
+        }
+      }
+    },
+    "annotation": {
+      "patterns": [
+        {
+          "comment": "The file of an origin annotation has the shape of a link, so links are not matched here.",
+          "begin": "^ *(#@)(?= |$) +(origin)(?= |$)",
+          "end": "$",
+          "name": "meta.annotation.nodeflight-netlist",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.annotation.nodeflight-netlist"
+            },
+            "2": {
+              "name": "keyword.other.annotation.nodeflight-netlist"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#keyvalue"
+            },
+            {
+              "include": "#number"
+            },
+            {
+              "match": "[^ \\n]+",
+              "name": "string.unquoted.nodeflight-netlist"
+            }
+          ]
+        },
+        {
+          "begin": "^ *(#@)(?= |$)(?: +([^ \\n]+))?",
+          "end": "$",
+          "name": "meta.annotation.nodeflight-netlist",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.annotation.nodeflight-netlist"
+            },
+            "2": {
+              "name": "keyword.other.annotation.nodeflight-netlist"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#keyvalue"
+            },
+            {
+              "include": "#number"
+            },
+            {
+              "include": "#link"
+            },
+            {
+              "match": "[^ \\n]+",
+              "name": "string.unquoted.nodeflight-netlist"
+            }
+          ]
+        }
+      ]
+    },
+    "comment": {
+      "match": "^ *((#).*)",
+      "captures": {
+        "1": {
+          "name": "comment.line.number-sign.nodeflight-netlist"
+        },
+        "2": {
+          "name": "punctuation.definition.comment.nodeflight-netlist"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Compiled by nf 0.1.0 from servo-wave.nfproj; do not edit
+inc /int/defaults.nfnet
+inc /ext/nf/vars.nfnet
+inc /ext/nf/sensors.nfnet
+inc /ext/nf/wave.nfnet

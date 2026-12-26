@@ -1,0 +1,13 @@
+# Compiled by nf 0.1.0 from bench-lib.nfproj; do not edit
+# Values from tuning.nfvars, else the default of the declaration
+
+begin vars 0.1
+#@ origin nf-wave/sine_gen.nfgraph param=amp instance=gen
+var gen/amp float 1 -100 100
+#@ origin nf-wave/sine_gen.nfgraph param=offset instance=gen
+var gen/offset float 0 -100 100
+#@ origin nf-wave/sine_gen.nfgraph param=omega instance=gen
+var gen/omega float 6.2831855 -1000 1000
+#@ origin nf-wave/lowpass1.nfgraph param=gain instance=lp
+var lp/gain float 10 0 500
+end vars

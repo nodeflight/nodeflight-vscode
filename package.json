@@ -1,67 +1,81 @@
 {
-  "name": "nf-code",
-  "displayName": "NodeFlight tools",
-  "description": "Editor for NodeFlight configuration",
-  "version": "0.0.1",
+  "name": "nodeflight",
+  "displayName": "NodeFlight",
+  "description": "Syntax highlighting for NodeFlight project files and netlists",
+  "version": "0.1.0",
+  "publisher": "pengi",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nodeflight/nodeflight-vscode"
+  },
   "engines": {
     "vscode": "^1.95.0"
   },
   "categories": [
-    "Other"
+    "Programming Languages"
   ],
-  "activationEvents": [],
-  "main": "./out/extension.js",
   "contributes": {
-    "commands": [
+    "languages": [
       {
-        "command": "nfCode.helloWorld",
-        "title": "Hello World"
+        "id": "nodeflight-kdl",
+        "aliases": [
+          "NodeFlight KDL"
+        ],
+        "extensions": [
+          ".nfproj",
+          ".nflib",
+          ".nfgraph",
+          ".nfhw",
+          ".nfvars",
+          ".nfscen",
+          ".nfman",
+          ".nfcat",
+          ".nfmod",
+          ".nfunits",
+          ".nfboard",
+          ".nfperiph",
+          ".nfchip"
+        ],
+        "configuration": "./languages/kdl.language-configuration.json"
+      },
+      {
+        "id": "nodeflight-netlist",
+        "aliases": [
+          "NodeFlight netlist"
+        ],
+        "extensions": [
+          ".nfnet"
+        ],
+        "configuration": "./languages/netlist.language-configuration.json"
       }
     ],
-    "customEditors": [
+    "grammars": [
       {
-        "viewType": "nfCode.nodes",
-        "displayName": "NodeFlight Node Tree",
-        "selector": [
-          {
-            "filenamePattern": "*.nfnodes"
-          }
-        ]
+        "language": "nodeflight-kdl",
+        "scopeName": "source.nodeflight-kdl",
+        "path": "./syntaxes/nodeflight-kdl.tmLanguage.json"
+      },
+      {
+        "language": "nodeflight-netlist",
+        "scopeName": "source.nodeflight-netlist",
+        "path": "./syntaxes/nodeflight-netlist.tmLanguage.json"
       }
     ]
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "webpack --config build/webpack/prod.config.js",
-    "watch": "webpack --config build/webpack/watch.config.js",
-    "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
+    "compile": "tsc --noEmit",
+    "lint": "eslint test",
+    "test": "node --test \"test/**/*.test.ts\""
   },
   "devDependencies": {
-    "@reduxjs/toolkit": "^2.5.1",
-    "@types/mocha": "^10.0.9",
-    "@types/node": "20.x",
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
-    "@types/vscode": "^1.95.0",
-    "@types/vscode-webview": "^1.57.5",
-    "@typescript-eslint/eslint-plugin": "^8.10.0",
-    "@typescript-eslint/parser": "^8.7.0",
-    "@vscode/test-cli": "^0.0.10",
-    "@vscode/test-electron": "^2.4.1",
-    "@xyflow/react": "^12.4.3",
-    "css-loader": "^7.1.2",
-    "eslint": "^9.13.0",
-    "mini-css-extract-plugin": "^2.9.2",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-redux": "^9.2.0",
-    "ts-loader": "^9.5.2",
-    "typescript": "^5.6.3",
-    "vscode-webview": "^1.0.1-beta.1",
-    "webpack": "^5.97.1",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.2.0"
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
   }
 }

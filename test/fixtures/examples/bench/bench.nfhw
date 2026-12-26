@@ -1,0 +1,5 @@
+// Hardware assignment of the bench on the NUCLEO-F746ZG test bed
+nodeflight-hw version=1
+doc "No peripherals wired. Timer 4 drives schedule fast; it drives no pin and uses no DMA. TIM7 is the system time."
+
+peripheral bench_tim instance=tim4_ch1

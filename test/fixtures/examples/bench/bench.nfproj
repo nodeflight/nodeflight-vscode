@@ -1,0 +1,11 @@
+// Project of the first bench setup on the NUCLEO-F746ZG test bed
+nodeflight-project version=1
+name bench
+doc "Sine generator and first-order low-pass on the NUCLEO-F746ZG test bed, without peripherals, monitored over the log."
+
+catalog "catalog"
+top "system.nfgraph"
+hardware "bench.nfhw"
+tuning "tuning.nfvars"
+
+output dir="/ext/nf"
