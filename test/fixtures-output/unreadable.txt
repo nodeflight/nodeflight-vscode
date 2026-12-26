@@ -1,0 +1,1 @@
+nothing.nfproj:1:1: error: [io error]: Cannot read nothing.nfproj

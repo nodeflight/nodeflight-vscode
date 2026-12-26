@@ -1,0 +1,3 @@
+card/ext/nf/main.nfnet:1:1: error: [config error]: Not in stage
+card/ext/nf/main.nfnet:2:1: error: [config error]: Not in stage
+card/ext/nf/main.nfnet:3:1: error: [config error]: Unknown instr foo

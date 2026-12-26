@@ -1,7 +1,7 @@
 {
   "name": "nodeflight",
   "displayName": "NodeFlight",
-  "description": "Syntax highlighting and language server client for NodeFlight project files and netlists",
+  "description": "Syntax highlighting, language server client and build tasks for NodeFlight project files and netlists",
   "version": "0.1.0",
   "publisher": "pengi",
   "license": "GPL-3.0-or-later",
@@ -21,15 +21,17 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "The workspace settings nodeflight.server.path and nodeflight.server.args have no effect in an untrusted workspace.",
+      "description": "No task runs in an untrusted workspace, and the workspace settings nodeflight.server.path, nodeflight.server.args, nodeflight.build.path and nodeflight.util.path have no effect.",
       "restrictedConfigurations": [
         "nodeflight.server.path",
-        "nodeflight.server.args"
+        "nodeflight.server.args",
+        "nodeflight.build.path",
+        "nodeflight.util.path"
       ]
     },
     "virtualWorkspaces": {
       "supported": "limited",
-      "description": "Only syntax highlighting. The language server reads local files only."
+      "description": "Only syntax highlighting. The language server and the tasks read local files only."
     }
   },
   "contributes": {
@@ -86,6 +88,62 @@
         "title": "Restart language server"
       }
     ],
+    "taskDefinitions": [
+      {
+        "type": "nfbuild",
+        "required": [
+          "project"
+        ],
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project file. A relative path counts from the workspace folder."
+          },
+          "out": {
+            "type": "string",
+            "description": "Output directory. A relative path counts from the directory of the project file. Default: build, or build-<project file name> beside other project files."
+          }
+        }
+      },
+      {
+        "type": "nfcheck",
+        "required": [
+          "project"
+        ],
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project file. A relative path counts from the workspace folder."
+          }
+        }
+      }
+    ],
+    "problemPatterns": [
+      {
+        "name": "nodeflight",
+        "regexp": "^(.+?):([0-9]+):([0-9]+): (error|warning|info): \\[([^\\]]+)\\]: (.*)$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "code": 5,
+        "message": 6
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "nodeflight",
+        "label": "NodeFlight diagnostics",
+        "owner": "nodeflight-tools",
+        "source": "nodeflight",
+        "applyTo": "allDocuments",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": "$nodeflight"
+      }
+    ],
     "configuration": {
       "title": "NodeFlight",
       "properties": {
@@ -103,6 +161,18 @@
           "default": [],
           "scope": "machine-overridable",
           "markdownDescription": "Arguments of the language server."
+        },
+        "nodeflight.build.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Project compiler of the build tasks: absolute path, or name of a program on `PATH`. Empty: `nfbuild` on `PATH`."
+        },
+        "nodeflight.util.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Netlist and project tool of the check tasks: absolute path, or name of a program on `PATH`. Empty: `nfutil` on `PATH`."
         },
         "nodeflight.catalog": {
           "type": "string",

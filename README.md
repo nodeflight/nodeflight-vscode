@@ -1,6 +1,6 @@
 # NodeFlight for VS Code
 
-Registers the NodeFlight file kinds, highlights them and connects them to the language server `nflsp`. The extension does not include `nflsp`. Without it, highlighting still works.
+Registers the NodeFlight file kinds, highlights them, connects them to the language server `nflsp` and offers tasks that build and check projects. The extension includes none of the programs `nflsp`, `nfbuild` and `nfutil`. Highlighting works without them.
 
 ## File kinds
 
@@ -76,6 +76,50 @@ After a crash, the server restarts by itself, up to 3 times within 3 minutes. Th
 | `[lsp error]: Cannot start nflsp` | The program ends or fails before the connection is complete. The output channel has the details |
 | `[lsp error]: Repeated crashes of nflsp, automatic restart disabled` | Fourth crash within 3 minutes |
 
+## Tasks
+
+The extension offers two tasks for each `.nfproj` file of the workspace. "Tasks: Run Task" lists them under "NodeFlight".
+
+| Task type | Task | Process, in the directory of the project file |
+| - | - | - |
+| `nfbuild` | `build <project>` | `nfbuild --out <out> -- <project file>` |
+| `nfcheck` | `check <project>` | `nfutil check -- <project file>` |
+
+The programs run without a shell. No task runs in an untrusted workspace.
+
+A task in `tasks.json` sets its own values:
+
+```json
+{
+  "type": "nfbuild",
+  "label": "build bench",
+  "project": "bench/bench.nfproj",
+  "out": "${workspaceFolder}/card/ext/nf",
+  "problemMatcher": "$nodeflight",
+  "group": "build"
+}
+```
+
+| Property | Task types | Meaning |
+| - | - | - |
+| `project` | both | Project file. A relative path counts from the workspace folder |
+| `out` | `nfbuild` | Output directory. A relative path counts from the directory of the project file. Default: `build`, or `build-<name>` for `<name>.nfproj` beside other project files |
+
+`nfbuild` writes into a missing or empty directory only, and its parent directory exists. Before the build, the task removes the files of an output directory that holds `main.nfman`, `.nfnet` files and nothing else. A project with errors therefore leaves no output. Any other directory with files stays as it is, and `nfbuild` reports it.
+
+### Problems
+
+The problem matcher `$nodeflight` adds the diagnostics of both tasks to the Problems view, with the source `nodeflight`. The tools print paths relative to the directory of the project file, and the tasks show them as absolute paths. Errors without a position, such as `[output error]`, appear in the terminal only.
+
+While `nflsp` runs, a finding appears twice, from `nflsp` and from the last task. The findings of a task stay until the next task, and a task replaces the findings of every earlier one.
+
+| Setting | Meaning |
+| - | - |
+| `nodeflight.build.path` | Absolute path of `nfbuild`, or name of a program on `PATH`. Empty: `nfbuild` on `PATH` |
+| `nodeflight.util.path` | Absolute path of `nfutil`, or name of a program on `PATH`. Empty: `nfutil` on `PATH` |
+
+In an untrusted workspace, the workspace settings of these two have no effect. A missing program ends the task with `[task error]: Missing nfbuild binary, set nodeflight.build.path`, or the same for `nfutil`.
+
 ## Running from a checkout
 
 ```sh
@@ -95,12 +139,12 @@ In the checkout itself, the launch configuration "Run Extension" compiles the ex
 npm install
 npm run compile   # typechecks src/ and test/, builds dist/extension.cjs with a source map
 npm run lint
-npm test          # needs neither VS Code nor nflsp
+npm test          # needs neither VS Code nor the NodeFlight programs
 ```
 
 `npm run vscode:prepublish` builds the minified bundle. Packaging tools run it by themselves.
 
-The copies of NodeFlight files in `test/fixtures/` serve as samples for the grammar tests.
+The copies of NodeFlight files in `test/fixtures/` serve as samples for the grammar tests. `test/fixtures-output/` holds output of `nfbuild` and `nfutil check` as samples for the problem matcher.
 
 ## Licence
 

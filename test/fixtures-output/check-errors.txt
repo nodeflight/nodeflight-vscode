@@ -1,0 +1,2 @@
+bench.nfproj:6:9: error: [io error]: Cannot read nocat
+bench.nfproj:7:5: error: [io error]: Cannot read missing.nfgraph

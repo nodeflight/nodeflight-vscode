@@ -35,6 +35,6 @@ test("scope names match the grammar files", () => {
 test("untrusted workspaces cannot set the program that runs", () => {
   const { supported, restrictedConfigurations } = capabilities.untrustedWorkspaces;
   assert.equal(supported, "limited");
-  const program = Object.keys(contributes.configuration.properties).filter((name) => name.startsWith("nodeflight.server."));
+  const program = Object.keys(contributes.configuration.properties).filter((name) => /\.(path|args)$/.test(name));
   assert.deepEqual(restrictedConfigurations, program);
 });

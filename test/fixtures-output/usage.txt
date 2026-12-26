@@ -1,0 +1,2 @@
+[usage error]: Missing argument `<project.nfproj>`
+Usage: nfbuild <project.nfproj> --out <directory>
