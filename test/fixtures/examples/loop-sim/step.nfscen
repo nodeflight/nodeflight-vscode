@@ -1,11 +1,17 @@
-// Sketch for T9: a scenario that CI runs with nf sim; the format is designed in T9
+// The top graph has the simulation modules itself: the name of its sim_in is the signal of the stimulus
 nodeflight-scenario version=1
 doc "Step of the setpoint from 0 to 1 at 0.1 s; the plant settles within 2 % in 0.5 s, overshoot below 10 %."
+
 project "loop-sim.nfproj"
+catalog "catalog"
 duration 1.0
 
-stimulus setpoint step at=0.1 from=0.0 to=1.0
+stimulus "setpoint" {
+    step at=0.1 to=1.0
+}
 record "plant.out" "sensor.out" "ctrl.u"
 
-assert "plant.out" settle=0.02 within=0.5 after=0.1
-assert "plant.out" max_overshoot=0.1 after=0.1
+check "plant.out" {
+    settle to=1.0 tolerance=0.02 after=0.6
+    overshoot from=0.0 to=1.0 max=0.1 after=0.1
+}

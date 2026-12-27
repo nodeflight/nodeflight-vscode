@@ -60,9 +60,15 @@ const cases: [name: string, source: string, expected: Expectation[]][] = [
   ["file names are not references", 'top "system.nfgraph"\nformat "0.1"', [
     ['"system.nfgraph"', `${string} !variable`], ['"0.1"', `${string} !variable`],
   ]],
-  ["record and assert", 'record "plant.out" "u"\nassert "ctrl.u" settle=0.02 note="a.b"', [
-    ["plant", object], ["out", output], ["u", object], ["ctrl", object], ["u", output], ["0.02", number],
-    ['"a.b"', `${string} !variable`],
+  ["signals of a scenario", 'record "plant.out" "u"\nstimulus "setpoint" {\n    step at=0.1 to=1.0\n}\ncheck "ctrl.u" {', [
+    ["record", tag], ["plant", object], ["out", output], ["u", object], ["stimulus", tag], ["setpoint", object],
+    ["step", tag], ["at", key], ["0.1", number], ["to", key], ["1.0", number], ["check", tag], ["ctrl", object], ["u", output],
+  ]],
+  ["path of a playback", 'playback "../a/hover.nfrec" channel="imu.gyro_x" start=0.0', [
+    ["playback", tag], ['"../a/hover.nfrec"', `${string} !variable`], ["channel", key], ["start", key], ["0.0", number],
+  ]],
+  ["param with a hierarchical name", 'param "ctrl/ki" 20.0\nparam lp_gain 20.0', [
+    ["param", tag], ["ctrl/ki", `${parameter} ${string}`], ["20.0", number], ["param", tag], ["lp_gain", declared], ["20.0", number],
   ]],
   ["value node", 'value "gen/amp" 1.0\nvalue gen_amp 1.0', [
     ["value", tag], ["gen/amp", `${parameter} ${string}`], ["1.0", number], ["gen_amp", `${parameter} !entity`],

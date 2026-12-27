@@ -1,0 +1,27 @@
+// Tests a control loop by itself: the graph of the scenario has the controller and the plant
+nodeflight-scenario version=1
+doc "The loop settles within 2 % in 0.5 s, with an overshoot below 10 %."
+
+project "../loop-sim.nfproj"
+catalog "../catalog"
+graph loop_test "loop.nfgraph"
+test "loop_test"
+duration 1.0
+
+schedule loop frequency=1000 priority=4
+param "ctrl/ki" 20.0
+param "ctrl/kp" 10.0
+param "plant/gain" 2.0
+
+stimulus "setpoint" {
+    step at=0.1 to=1.0
+}
+record "ctrl.u"
+
+check "y" {
+    settle to=1.0 tolerance=0.02 after=0.6
+    overshoot from=0.0 to=1.0 max=0.1 after=0.1
+}
+check "ctrl.u" {
+    range min=-12.0 max=12.0
+}

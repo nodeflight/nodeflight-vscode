@@ -1,0 +1,28 @@
+// The controller of the project with a plant of its own, for loop.nfscen
+nodeflight-graph version=1
+doc "PI loop around a first-order plant, without measurement filter and without simulation modules."
+
+schedule loop
+inport setpoint quantity="1" {
+    at 0 60
+}
+outport y from="plant.out" {
+    at 700 70
+}
+
+block ctrl graph="pi" {
+    at 280 70
+    arg loop=loop
+    input e from="err.out"
+}
+block err module=sub_f {
+    at 120 60
+    arg schedule=loop
+    input in_1 from="setpoint"
+    input in_2 from="plant.out"
+}
+block plant graph="wave/lowpass1" {
+    at 460 70
+    arg loop=loop
+    input in from="ctrl.u"
+}

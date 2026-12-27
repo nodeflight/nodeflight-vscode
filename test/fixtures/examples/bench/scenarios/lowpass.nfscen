@@ -1,0 +1,21 @@
+// Tests the whole project: the timer and the sine are cut, the scenario takes their place
+nodeflight-scenario version=1
+doc "The low-pass follows a step within 2 % in 0.4 s and does not pass it."
+
+project "../bench.nfproj"
+catalog "../../../sim/catalog"
+cut fast_src gen
+duration 1.0
+
+schedule fast frequency=1000
+param lp_gain 20.0
+
+stimulus "gen.out" {
+    step at=0.1 to=1.0
+}
+record "tf.out"
+
+check "lp.out" {
+    settle to=1.0 tolerance=0.02 after=0.5
+    overshoot from=0.0 to=1.0 max=0.01 after=0.1
+}
