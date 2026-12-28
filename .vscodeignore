@@ -4,6 +4,7 @@ src/**
 test/**
 dist/**/*.map
 plan*.md
+.github/**
 .gitignore
 esbuild.mjs
 eslint.config.mjs
