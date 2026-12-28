@@ -370,7 +370,7 @@
           ]
         },
         {
-          "begin": "((?:block|param|schedule|inport|outport|input|arg|output|module|peripheral|stage|library|graph|unit))(?![^\\s\\\\/(){};\\[\\]=\"#])(?:[ \\t]+((?![+-]?\\.?[0-9])(?!(?:true|false|null|inf|-inf|nan)(?![^\\s\\\\/(){};\\[\\]=\"#]))[^\\s\\\\/(){};\\[\\]=\"#]+)(?![^\\s\\\\/(){};\\[\\]=\"#])(?![ \\t]*=))?",
+          "begin": "((?:block|label|tag|param|schedule|inport|outport|input|arg|output|module|peripheral|stage|library|graph|unit))(?![^\\s\\\\/(){};\\[\\]=\"#])(?:[ \\t]+((?![+-]?\\.?[0-9])(?!(?:true|false|null|inf|-inf|nan)(?![^\\s\\\\/(){};\\[\\]=\"#]))[^\\s\\\\/(){};\\[\\]=\"#]+)(?![^\\s\\\\/(){};\\[\\]=\"#])(?![ \\t]*=))?",
           "beginCaptures": {
             "1": {
               "name": "entity.name.tag.nodeflight-kdl"

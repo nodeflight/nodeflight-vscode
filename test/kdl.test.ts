@@ -32,6 +32,19 @@ const cases: [name: string, source: string, expected: Expectation[]][] = [
   ["declared names", "block err module=sub_f {", [
     ["block", tag], ["err", declared], ["module", key], ["sub_f", "support.type"], ["{", "punctuation.section.block.begin"],
   ]],
+  ["label with tags", 'label armed from="gate.out" {\n    at 300 90 orient=right\n    tag front {\n        at 420 90\n    }\n    tag rear {\n        at 90 90\n    }\n}', [
+    ["label", tag], ["armed", declared], ["from", key], ["gate", object], [".", "punctuation.accessor"], ["out", output],
+    ["{", "punctuation.section.block.begin"], ["at", tag], ["300", number], ["orient", key], ["right", bare],
+    ["tag", tag], ["front", declared], ["at", tag], ["420", number], ["tag", tag], ["rear", declared],
+  ]],
+  ["label of an inport and reader of a tag", 'label now from="time" { tag a; tag b }\ninput in from="now.a"', [
+    ["label", tag], ["now", declared], ["from", key], ["time", object], ["tag", tag], ["a", declared],
+    [";", "punctuation.terminator"], ["tag", tag], ["b", declared], ["input", tag], ["in", declared],
+    ["now", object], [".", "punctuation.accessor"], ["a", output],
+  ]],
+  ["label and tag as names and values", "block label module=tag\nlabels x", [
+    ["block", tag], ["label", declared], ["module", key], ["tag", "support.type"], ["labels", tag], ["x", bare],
+  ]],
   ["property key is not a declared name", "arg schedule=loop", [
     ["arg", tag], ["schedule", `${key} !entity.name`], ["loop", bare],
   ]],
