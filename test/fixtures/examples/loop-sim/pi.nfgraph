@@ -26,18 +26,18 @@ block i module=int_f {
 block i_gain module=mul_f {
     at 100 130
     arg schedule=loop
-    input in_1 from="e"
-    input in_2 param=ki
+    input a from="e"
+    input b param=ki
 }
 block p module=mul_f {
     at 100 50
     arg schedule=loop
-    input in_1 from="e"
-    input in_2 param=kp
+    input a from="e"
+    input b param=kp
 }
 block sum module=add_f {
     at 340 60
     arg schedule=loop
-    input in_1 from="p.out"
-    input in_2 from="i.out"
+    input a from="p.out"
+    input b from="i.out"
 }

@@ -20,8 +20,8 @@ mod tf_us mul_f fast tf.out @tf_scale
 #@ origin system.nfgraph block=dt
 mod dt print_f fast tf_us.out 1000
 #@ origin system.nfgraph block=lp_err
-#@ feedback in_2 lp.out
-#@ rate in_1 gen.out slow 100 fast 1000
+#@ feedback neg lp.out
+#@ rate pos gen.out slow 100 fast 1000
 mod lp_err sub_f fast gen.out lp.out
 #@ origin system.nfgraph block=lp_rate
 mod lp_rate mul_f fast lp_err.out @lp_gain

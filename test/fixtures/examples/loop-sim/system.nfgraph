@@ -16,8 +16,8 @@ block ctrl graph="pi" {
 block err module=sub_f {
     at 140 60
     arg schedule=loop
-    input in_1 from="setpoint.out"
-    input in_2 from="sensor.out" {
+    input pos from="setpoint.out"
+    input neg from="sensor.out" {
         via 120 200
         via 120 100
     }

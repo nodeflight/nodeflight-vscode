@@ -1,3 +1,3 @@
 system.nfgraph:36:5: warning: [rate warning]: filt.in reads lp.out at 100 Hz from 1000 Hz without low-pass
-system.nfgraph:69:5: info: [rate info]: lp_err.in_1 reads gen.out at 1000 Hz from 100 Hz
-system.nfgraph:70:5: info: [feedback info]: lp_err.in_2 reads lp.out of the previous run
+system.nfgraph:69:5: info: [rate info]: lp_err.pos reads gen.out at 1000 Hz from 100 Hz
+system.nfgraph:70:5: info: [feedback info]: lp_err.neg reads lp.out of the previous run

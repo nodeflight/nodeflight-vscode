@@ -15,8 +15,8 @@ mod fast_src sch_timer bench_tim fast 1000
 # Schedule fast, 1000 Hz, in execution order
 
 #@ origin nf-wave/lowpass1.nfgraph block=err instance=lp
-#@ feedback in_2 lp/int.out
-#@ rate in_1 gen/add.out slow 100 fast 1000
+#@ feedback neg lp/int.out
+#@ rate pos gen/add.out slow 100 fast 1000
 mod lp/err sub_f fast gen/add.out lp/int.out
 #@ origin nf-wave/lowpass1.nfgraph block=rate instance=lp
 mod lp/rate mul_f fast lp/err.out @lp/gain

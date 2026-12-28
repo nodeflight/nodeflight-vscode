@@ -56,8 +56,8 @@ const cases: [title: string, source: string, expected: Expectation[]][] = [
     ["nf-wave/sine_gen.nfgraph", `${bare} meta.annotation !variable`], ["block", key], ["ph", bare],
     ["instance", key], ["gen", bare],
   ]],
-  ["rate annotation", "#@ rate in_1 gen/add.out slow 100 fast 1000\nsch s 1", [
-    ["rate", "keyword.other.annotation"], ["in_1", bare], ["gen/add", object], ["out", output], ["100", number],
+  ["rate annotation", "#@ rate pos gen/add.out slow 100 fast 1000\nsch s 1", [
+    ["rate", "keyword.other.annotation"], ["pos", bare], ["gen/add", object], ["out", output], ["100", number],
     ["1000", number], ["sch", `${keyword} !meta`],
   ]],
   ["unknown annotation", "#@ later x", [["later", "keyword.other.annotation"], ["x", bare]]],

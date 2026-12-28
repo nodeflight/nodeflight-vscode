@@ -38,14 +38,14 @@ block filt module=print_f {
 block gen module=add_f {
     at 340 60
     arg schedule=slow
-    input in_1 from="gen_amp_m.out"
-    input in_2 param=gen_offset
+    input a from="gen_amp_m.out"
+    input b param=gen_offset
 }
 block gen_amp_m module=mul_f {
     at 240 60
     arg schedule=slow
-    input in_1 from="gen_sin.out"
-    input in_2 param=gen_amp
+    input a from="gen_sin.out"
+    input b param=gen_amp
 }
 block gen_ph module=int_wrap_f {
     at 40 60
@@ -66,8 +66,8 @@ block lp module=int_f {
 block lp_err module=sub_f {
     at 460 60
     arg schedule=fast
-    input in_1 from="gen.out"
-    input in_2 from="lp.out" {
+    input pos from="gen.out"
+    input neg from="lp.out" {
         via 740 90
         via 740 150
         via 440 150
@@ -77,8 +77,8 @@ block lp_err module=sub_f {
 block lp_rate module=mul_f {
     at 560 70
     arg schedule=fast
-    input in_1 from="lp_err.out"
-    input in_2 param=lp_gain
+    input a from="lp_err.out"
+    input b param=lp_gain
 }
 block sine module=print_f {
     at 460 200
@@ -96,8 +96,8 @@ block tf module=time_diff_f {
 block tf_us module=mul_f {
     at 140 280
     arg schedule=fast
-    input in_1 from="tf.out"
-    input in_2 param=tf_scale
+    input a from="tf.out"
+    input b param=tf_scale
 }
 
 note "Low-pass: lp = int(lp_gain * (gen - lp)). lp_err reads lp.out of the run before." {

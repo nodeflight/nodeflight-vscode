@@ -22,14 +22,14 @@ outport out from="add.out" {
 block add module=add_f {
     at 340 40
     arg schedule=loop
-    input in_1 from="amp.out"
-    input in_2 param=offset
+    input a from="amp.out"
+    input b param=offset
 }
 block amp module=mul_f {
     at 240 40
     arg schedule=loop
-    input in_1 from="sin.out"
-    input in_2 param=amp
+    input a from="sin.out"
+    input b param=amp
 }
 block ph module=int_wrap_f {
     at 40 40

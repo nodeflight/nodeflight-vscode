@@ -18,8 +18,8 @@ block ctrl graph="pi" {
 block err module=sub_f {
     at 120 60
     arg schedule=loop
-    input in_1 from="setpoint"
-    input in_2 from="plant.out"
+    input pos from="setpoint"
+    input neg from="plant.out"
 }
 block plant graph="wave/lowpass1" {
     at 460 70
