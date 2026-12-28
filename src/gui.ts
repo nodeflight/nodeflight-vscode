@@ -1,18 +1,21 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { dirname, extname } from "node:path";
+import { dirname } from "node:path";
+import type { Place } from "./place.ts";
 import { findProgram } from "./program.ts";
 import type { Invocation } from "./tasks.ts";
 
 export const gui = { program: "nfgui", setting: "nodeflight.gui.path" } as const;
 
-/**
- * Builds the process of the graph editor for a file, given by its absolute path. Returns `undefined` for a file that
- * is no project: `nfgui` opens projects only.
- */
-export function guiInvocation(file: string): Invocation | undefined {
-  // `nfgui` reads `--` as an unknown option. An absolute path never starts with `-`.
-  return extname(file) === ".nfproj" ? { cwd: dirname(file), args: [file] } : undefined;
+/** Builds the process of the graph editor for a project, given by its absolute path. */
+export function guiInvocation(project: string, place: Place): Invocation {
+  const { graph, instance, block } = place.kind === "graph" ? place : {};
+  // A value that starts with `-` needs the form with `=`.
+  const options = Object.entries({ graph, instance, block }).flatMap(([name, value]) =>
+    value === undefined ? [] : [`--${name}=${value}`],
+  );
+  // `nfgui` reads an argument that starts with `-` as an option. An absolute path never does.
+  return { cwd: dirname(project), args: [...options, project] };
 }
 
 /**

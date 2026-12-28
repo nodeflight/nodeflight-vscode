@@ -1,6 +1,6 @@
 # NodeFlight for VS Code
 
-Registers the NodeFlight file kinds, highlights them, connects them to the language server `nflsp`, offers tasks that build and check projects, and opens projects in the graph editor `nfgui`. The extension includes none of the programs `nflsp`, `nfbuild`, `nfutil` and `nfgui`. Highlighting works without them.
+Registers the NodeFlight file kinds, highlights them, connects them to the language server `nflsp`, offers tasks that build and check projects, and opens projects, graphs and blocks in the graph editor `nfgui`. The extension includes none of the programs `nflsp`, `nfbuild`, `nfutil` and `nfgui`. Highlighting works without them.
 
 ## File kinds
 
@@ -122,19 +122,38 @@ In an untrusted workspace, the workspace settings of these two have no effect. A
 
 ## Graph editor
 
-The command "NodeFlight: Open in NodeFlight GUI" starts `nfgui` with a project file. It is available for `.nfproj` files on disk:
+The command "NodeFlight: Open in NodeFlight GUI" starts `nfgui` for a file on disk:
 
-| Place | File |
-| - | - |
-| Command palette | File of the active editor |
-| Context menu of the editor | File of the editor |
-| Context menu of the explorer | Clicked file |
+| Place | File | Suffixes |
+| - | - | - |
+| Command palette | File of the active editor | `.nfproj`, `.nfgraph`, `.nfnet` |
+| Context menu of the editor | File of the editor | `.nfproj`, `.nfgraph`, `.nfnet` |
+| Context menu of the explorer | Clicked file | `.nfproj`, `.nfgraph` |
 
-`nfgui` runs without a shell, in the directory of the project file, and keeps running after VS Code closes. For a project that another `nfgui` has open, the started one asks that editor to come to the front, and ends.
+The file and the cursor give what `nfgui` shows:
 
-`nfgui` reads the saved files. The command saves nothing and does not ask: unsaved changes in VS Code are not in the editor until they are saved.
+| File | Cursor | Shown |
+| - | - | - |
+| `.nfproj` | Anywhere | Project |
+| `.nfgraph` | In a block, from `block` to its `}` | Graph with the block selected |
+| `.nfgraph` | Elsewhere, or command from the explorer | Graph |
+| `.nfnet` | At `#@ origin <file> block=<block>` | Graph with the block selected, as the instance of the annotation |
+| `.nfnet` | At `#@ origin <file> param=<param>` | Graph, as the instance of the annotation |
+| `.nfnet` | Elsewhere, also at `#@ origin <file> peripheral=<tag>` | Project |
 
-`nfgui` takes a project file only. The command is not available for a graph, a netlist or an `#@ origin` annotation.
+An annotation also applies to the other annotations below it, and to the line `mod`, `var` or `per` directly below them. A malformed annotation opens the project alone, and so does a graph whose path relative to the project is no valid project path, such as one with a space or on another drive. In a graph with a syntax error before the end of the block, the command opens the graph without the block.
+
+### Project of a graph or netlist
+
+- The project is the `.nfproj` file in the nearest directory, from the one of the file upwards, that has any. The search ends at the workspace folder of the file. For a file outside of the workspace, it ends at the root of the file system.
+- Without one there, every `.nfproj` file of the workspace is a candidate.
+- With several candidates, a list asks for the project. A netlist in the directory `build-<name>` beside `<name>.nfproj` belongs to that project, without a question.
+
+### Process
+
+`nfgui` runs without a shell, in the directory of the project file, and keeps running after VS Code closes. For a project that another `nfgui` has open, the started one asks that editor to come to the front and to show the graph and the block, and ends.
+
+`nfgui` reads the saved files. The command saves nothing and does not ask: unsaved changes in VS Code are not in the editor until they are saved. The cursor counts in the unsaved text, so `nfgui` does not find a block that is not saved yet.
 
 | Setting | Meaning |
 | - | - |
@@ -146,9 +165,9 @@ In an untrusted workspace, the command is available, and the workspace setting h
 | - | - |
 | `[gui error]: Missing nfgui binary, set nodeflight.gui.path` | No executable file at the path of the setting, or no such program on `PATH` |
 | `[gui error]: Cannot start nfgui: <detail>` | The system cannot execute the program |
-| `[gui error]: Missing project file` | The command ran, for example from a key binding, without a `.nfproj` file on disk |
+| `[gui error]: Missing project file` | No project for the graph or netlist, or the command ran, for example from a key binding, without a file of these kinds on disk |
 
-A failure of `nfgui` after its start is not reported in VS Code.
+A failure of `nfgui` after its start is not reported in VS Code. `nfgui` itself reports a graph, an instance or a block that the project does not have.
 
 ## Running from a checkout
 

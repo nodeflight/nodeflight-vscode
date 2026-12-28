@@ -98,20 +98,20 @@
       "commandPalette": [
         {
           "command": "nodeflight.openInGui",
-          "when": "resourceScheme == file && resourceExtname == .nfproj"
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.nf(proj|graph|net)$/"
         }
       ],
       "editor/context": [
         {
           "command": "nodeflight.openInGui",
-          "when": "resourceScheme == file && resourceExtname == .nfproj",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.nf(proj|graph|net)$/",
           "group": "navigation"
         }
       ],
       "explorer/context": [
         {
           "command": "nodeflight.openInGui",
-          "when": "resourceScheme == file && resourceExtname == .nfproj",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.nf(proj|graph)$/",
           "group": "navigation"
         }
       ]
