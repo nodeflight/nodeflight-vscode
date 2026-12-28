@@ -8,6 +8,7 @@ import {
   workspace,
 } from "vscode";
 import { documentSelector, launch } from "./client.ts";
+import { openInGui } from "./guiCommand.ts";
 import { type Failure, failureMessage, Server } from "./server.ts";
 import { Status } from "./status.ts";
 import { registerTasks } from "./taskProvider.ts";
@@ -80,6 +81,7 @@ export function activate(context: ExtensionContext): void {
     status,
     commands.registerCommand("nodeflight.restartServer", () => started.restart()),
     commands.registerCommand("nodeflight.showServerMenu", () => showMenu(started, output)),
+    commands.registerCommand("nodeflight.openInGui", openInGui),
     // Granting trust to the workspace also arrives here, if the workspace sets one of these.
     workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration("nodeflight.server") && started.state.kind !== "stopped") {

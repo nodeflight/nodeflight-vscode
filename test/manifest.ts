@@ -3,6 +3,8 @@ import { readJson } from "./grammar.ts";
 interface Manifest {
   capabilities: { untrustedWorkspaces: { supported: string; restrictedConfigurations: string[] } };
   contributes: {
+    commands: { command: string; category: string; title: string }[];
+    menus: Record<string, { command: string; when: string }[]>;
     languages: { id: string; extensions: string[]; configuration: string }[];
     grammars: { language: string; scopeName: string; path: string }[];
     configuration: { properties: Record<string, { default: unknown }> };

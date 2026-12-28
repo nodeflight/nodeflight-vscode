@@ -1,6 +1,6 @@
 # NodeFlight for VS Code
 
-Registers the NodeFlight file kinds, highlights them, connects them to the language server `nflsp` and offers tasks that build and check projects. The extension includes none of the programs `nflsp`, `nfbuild` and `nfutil`. Highlighting works without them.
+Registers the NodeFlight file kinds, highlights them, connects them to the language server `nflsp`, offers tasks that build and check projects, and opens projects in the graph editor `nfgui`. The extension includes none of the programs `nflsp`, `nfbuild`, `nfutil` and `nfgui`. Highlighting works without them.
 
 ## File kinds
 
@@ -119,6 +119,36 @@ While `nflsp` runs, a finding appears twice, from `nflsp` and from the last task
 | `nodeflight.util.path` | Absolute path of `nfutil`, or name of a program on `PATH`. Empty: `nfutil` on `PATH` |
 
 In an untrusted workspace, the workspace settings of these two have no effect. A missing program ends the task with `[task error]: Missing nfbuild binary, set nodeflight.build.path`, or the same for `nfutil`.
+
+## Graph editor
+
+The command "NodeFlight: Open in NodeFlight GUI" starts `nfgui` with a project file. It is available for `.nfproj` files on disk:
+
+| Place | File |
+| - | - |
+| Command palette | File of the active editor |
+| Context menu of the editor | File of the editor |
+| Context menu of the explorer | Clicked file |
+
+`nfgui` runs without a shell, in the directory of the project file, and keeps running after VS Code closes. For a project that another `nfgui` has open, the started one asks that editor to come to the front, and ends.
+
+`nfgui` reads the saved files. The command saves nothing and does not ask: unsaved changes in VS Code are not in the editor until they are saved.
+
+`nfgui` takes a project file only. The command is not available for a graph, a netlist or an `#@ origin` annotation.
+
+| Setting | Meaning |
+| - | - |
+| `nodeflight.gui.path` | Absolute path of `nfgui`, or name of a program on `PATH`. Empty: `nfgui` on `PATH` |
+
+In an untrusted workspace, the command is available, and the workspace setting has no effect; the user setting applies.
+
+| Error | Cause |
+| - | - |
+| `[gui error]: Missing nfgui binary, set nodeflight.gui.path` | No executable file at the path of the setting, or no such program on `PATH` |
+| `[gui error]: Cannot start nfgui: <detail>` | The system cannot execute the program |
+| `[gui error]: Missing project file` | The command ran, for example from a key binding, without a `.nfproj` file on disk |
+
+A failure of `nfgui` after its start is not reported in VS Code.
 
 ## Running from a checkout
 

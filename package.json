@@ -1,7 +1,7 @@
 {
   "name": "nodeflight",
   "displayName": "NodeFlight",
-  "description": "Syntax highlighting, language server client and build tasks for NodeFlight project files and netlists",
+  "description": "Syntax highlighting, language server client, build tasks and a command that opens the graph editor, for NodeFlight project files and netlists",
   "version": "0.1.0",
   "publisher": "pengi",
   "license": "GPL-3.0-or-later",
@@ -21,12 +21,13 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
-      "description": "No task runs in an untrusted workspace, and the workspace settings nodeflight.server.path, nodeflight.server.args, nodeflight.build.path and nodeflight.util.path have no effect.",
+      "description": "No task runs in an untrusted workspace, and the workspace settings nodeflight.server.path, nodeflight.server.args, nodeflight.build.path, nodeflight.util.path and nodeflight.gui.path have no effect.",
       "restrictedConfigurations": [
         "nodeflight.server.path",
         "nodeflight.server.args",
         "nodeflight.build.path",
-        "nodeflight.util.path"
+        "nodeflight.util.path",
+        "nodeflight.gui.path"
       ]
     },
     "virtualWorkspaces": {
@@ -86,8 +87,35 @@
         "command": "nodeflight.restartServer",
         "category": "NodeFlight",
         "title": "Restart language server"
+      },
+      {
+        "command": "nodeflight.openInGui",
+        "category": "NodeFlight",
+        "title": "Open in NodeFlight GUI"
       }
     ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "nodeflight.openInGui",
+          "when": "resourceScheme == file && resourceExtname == .nfproj"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "nodeflight.openInGui",
+          "when": "resourceScheme == file && resourceExtname == .nfproj",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "nodeflight.openInGui",
+          "when": "resourceScheme == file && resourceExtname == .nfproj",
+          "group": "navigation"
+        }
+      ]
+    },
     "taskDefinitions": [
       {
         "type": "nfbuild",
@@ -173,6 +201,12 @@
           "default": "",
           "scope": "machine-overridable",
           "markdownDescription": "Netlist and project tool of the check tasks: absolute path, or name of a program on `PATH`. Empty: `nfutil` on `PATH`."
+        },
+        "nodeflight.gui.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Graph editor of the command \"Open in NodeFlight GUI\": absolute path, or name of a program on `PATH`. Empty: `nfgui` on `PATH`."
         },
         "nodeflight.catalog": {
           "type": "string",

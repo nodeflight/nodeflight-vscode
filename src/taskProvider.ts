@@ -1,5 +1,4 @@
 import {
-  commands,
   CustomExecution,
   type Disposable,
   EventEmitter,
@@ -11,10 +10,10 @@ import {
   type TaskProvider,
   tasks,
   TaskScope,
-  window,
   workspace,
   type WorkspaceFolder,
 } from "vscode";
+import { reportMissing } from "./notify.ts";
 import { findProgram, MissingProgram } from "./program.ts";
 import {
   absoluteLocation,
@@ -29,13 +28,6 @@ import {
 
 /** Name of the problem matcher in `package.json`. */
 const matcher = "$nodeflight";
-
-async function reportMissing(message: string, setting: string): Promise<void> {
-  const openSetting = "Open Setting";
-  if ((await window.showErrorMessage(message, openSetting)) === openSetting) {
-    await commands.executeCommand("workbench.action.openSettings", setting);
-  }
-}
 
 async function execute(
   task: ToolTask,
