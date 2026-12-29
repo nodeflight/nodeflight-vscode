@@ -15,18 +15,18 @@ param offset type=float quantity="1" default=0.0 min=-100.0 max=100.0 {
     doc "Offset."
 }
 outport out from="add.out" {
-    at 460 50
+    at 720 50
     doc "The sine, from the last run of loop."
 }
 
 block add module=add_f {
-    at 340 40
+    at 520 40
     arg schedule=loop
     input a from="amp.out"
     input b param=offset
 }
 block amp module=mul_f {
-    at 240 40
+    at 360 40
     arg schedule=loop
     input a from="sin.out"
     input b param=amp
@@ -37,7 +37,7 @@ block ph module=int_wrap_f {
     input in param=omega
 }
 block sin module=sin_f {
-    at 140 40
+    at 200 40
     arg schedule=loop
     input in from="ph.out"
 }

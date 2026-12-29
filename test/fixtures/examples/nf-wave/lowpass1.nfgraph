@@ -13,7 +13,7 @@ inport in quantity="x" {
     doc "Value to filter."
 }
 outport out from="int.out" {
-    at 460 70
+    at 620 60
     doc "Filtered value; 0 before the first run."
 }
 
@@ -22,20 +22,19 @@ block err module=sub_f {
     arg schedule=loop
     input pos from="in"
     // Feedback: err reads int.out of the run before (the compiler places the delay here)
-    input neg from="int.out" {
-        via 420 80
-        via 420 160
-        via 80 160
-        via 80 90
+    input neg from="int.out" side=bottom {
+        via 580 70
+        via 580 130
+        via 120 130
     }
 }
 block int module=int_f {
-    at 340 60
+    at 420 50
     arg schedule=loop
     input in from="rate.out"
 }
 block rate module=mul_f {
-    at 220 60
+    at 260 50
     arg schedule=loop
     input a from="err.out"
     input b param=gain

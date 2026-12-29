@@ -9,39 +9,39 @@ block clock module=sch_sim {
     arg schedule=loop frequency=1000
 }
 block ctrl graph="pi" {
-    at 260 70
+    at 400 67
     arg loop=loop
     input e from="err.out"
 }
 block err module=sub_f {
-    at 140 60
+    at 220 67
     arg schedule=loop
     input pos from="setpoint.out"
     input neg from="sensor.out" {
-        via 120 200
-        via 120 100
+        via 200 200
+        via 200 93
     }
 }
 block plant graph="wave/lowpass1" {
-    at 380 70
+    at 560 67
     arg loop=loop
     input in from="ctrl.u"
 }
-block probe module=sim_out {
-    at 540 70
+block probe module=sim_out_f {
+    at 760 67
     arg schedule=loop name=plant
-    input in from="plant.out"
+    input value from="plant.out"
 }
 // Measurement filter on the feedback path: faces left, its input on the right side
 block sensor graph="wave/lowpass1" {
-    at 380 180 orient=left
+    at 560 180 orient=left
     arg loop=loop
     input in from="plant.out" {
-        via 480 90
-        via 480 200
+        via 720 87
+        via 720 200
     }
 }
-block setpoint module=sim_in {
+block setpoint module=sim_in_f {
     at 40 60
     arg schedule=loop name=setpoint
 }

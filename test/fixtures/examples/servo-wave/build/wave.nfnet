@@ -1,5 +1,5 @@
-# Compiled by nf 0.1.0 from servo-wave.nfproj; do not edit
-# Joins the schedules gyro and pid of stage sensors (D5.5)
+# Compiled by nfbuild 0.1.0 from servo-wave.nfproj; do not edit
+# Joins the schedules gyro and pid of stage sensors
 
 begin wave 0.1
 
@@ -17,10 +17,10 @@ mod gen/amp mul_f pid gen/sin.out @gen/amp
 #@ origin nf-wave/sine_gen.nfgraph block=add instance=gen
 mod gen/add add_f pid gen/amp.out @gen/offset
 
-# Schedule gyro, 8000 Hz, in execution order
+# Schedule gyro, in execution order
 
 #@ origin system.nfgraph block=servo_1
-#@ rate value gen/add.out pid 4000 gyro 8000
+#@ rate value gen/add.out pid 4000 gyro -
 mod servo_1 servo pwm1 gyro gen/add.out
 
 end wave

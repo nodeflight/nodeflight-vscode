@@ -1,28 +1,29 @@
 // The controller of the project with a plant of its own, for loop.nfscen
 nodeflight-graph version=1
-doc "PI loop around a first-order plant, without measurement filter and without simulation modules."
+doc "PI loop around a first-order plant, without measurement filter and without simulation modules. The plant has a schedule of its own, since a device has it outside of its graph."
 
 schedule loop
+schedule plant
 inport setpoint quantity="1" {
     at 0 60
 }
 outport y from="plant.out" {
-    at 700 70
+    at 700 67
 }
 
 block ctrl graph="pi" {
-    at 280 70
+    at 280 57
     arg loop=loop
     input e from="err.out"
 }
 block err module=sub_f {
-    at 120 60
+    at 120 57
     arg schedule=loop
     input pos from="setpoint"
     input neg from="plant.out"
 }
 block plant graph="wave/lowpass1" {
-    at 460 70
-    arg loop=loop
+    at 460 57
+    arg loop=plant
     input in from="ctrl.u"
 }

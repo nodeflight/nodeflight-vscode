@@ -1,4 +1,4 @@
-// Hardware assignment of the NUCLEO-F722ZE test bed, wiring in lab/README.md
+// Hardware assignment of the NUCLEO-F722ZE test bed
 nodeflight-hw version=1
 doc "MPU-6500 on SPI4, servos on TIM2 CH1 (PA0) and TIM3 CH3 (PB0)."
 

@@ -1,4 +1,4 @@
-# Compiled by nf 0.1.0 from servo-wave.nfproj; do not edit
+# Compiled by nfbuild 0.1.0 from servo-wave.nfproj; do not edit
 
 begin sensors 0.1
 
@@ -17,7 +17,7 @@ per pwm2 tim3_ch3 pin_b00 dma_none
 #@ origin system.nfgraph block=motion
 mod motion motion_mpu6500 motion_spi motion_cs motion_int gyro
 
-# Schedule gyro, 8000 Hz (from the MPU-6500), in execution order
+# Schedule gyro, in execution order
 
 #@ origin system.nfgraph block=accel_map
 mod accel_map map_f gyro motion.accel_z -9.80665 9.80665 -1 1

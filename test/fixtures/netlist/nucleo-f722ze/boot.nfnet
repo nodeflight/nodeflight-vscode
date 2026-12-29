@@ -2,7 +2,7 @@
 # USB, SD card.
 # int and ext are exported over USB; the host gets a disk on NFCP FILE EXPORT.
 # No sensors in this file: they are on a breadboard, so their setup is
-# application configuration on the card, loaded by /ext/nf/main.nfll.
+# application configuration on the card, loaded by /ext/nf/main.nfnet.
 
 begin boot 0.1
 
@@ -34,7 +34,7 @@ mod - stdout usb_log
 # miso = c11
 
 per sdcard_cs gpio_d02 pin_d02
-per sdcard_spi spi3 pin_c10 pin_c12 pin_c11 dma_none dma_none
+per sdcard_spi spi3 pin_c10 pin_c12 pin_c11 dma_1_5 dma_1_0
 
 mod ext sdcard sdcard_spi sdcard_cs
 
@@ -44,7 +44,13 @@ mod ext sdcard sdcard_spi sdcard_cs
 mod - usb_msc int
 mod - usb_msc ext
 
+# Monitors for NFCP: up to 16 channels in 8 KiB for a fast schedule, up to 4
+# in 1 KiB for a slow one
+
+mod mon_fast monitor 16 8192
+mod mon_slow monitor 4 1024
+
 end boot
 
 # Load external configuration
-inc /ext/nf/main.nfll
+inc /ext/nf/main.nfnet

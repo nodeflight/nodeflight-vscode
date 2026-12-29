@@ -1,4 +1,4 @@
-// Tuning of bench_lib, by hierarchical name: <instance>/<parameter>
+// Variables of bench_lib, by hierarchical name: <instance>/<parameter>
 nodeflight-vars version=1
 
 value "gen/amp" 1.0

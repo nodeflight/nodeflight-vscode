@@ -6,6 +6,6 @@ doc "Sine generator and first-order low-pass on the NUCLEO-F746ZG test bed, with
 catalog "catalog"
 top "system.nfgraph"
 hardware "bench.nfhw"
-tuning "tuning.nfvars"
+variables "variables.nfvars"
 
 output dir="/ext/nf"

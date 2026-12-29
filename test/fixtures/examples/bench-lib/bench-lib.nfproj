@@ -6,14 +6,14 @@ doc "Sine generator and first-order low-pass from the library wave, on the NUCLE
 catalog "catalog"
 top "system.nfgraph"
 hardware "bench.nfhw"
-tuning "tuning.nfvars"
+variables "variables.nfvars"
 
 // In a project repository: git submodule add <url> lib/nf-wave
 library wave path="lib/nf-wave" version="0.1"
 
 output dir="/ext/nf"
 
-// G13 (T5): AI access of this project; active only where the user settings enable it too
+// AI access of this project; active only where the user settings enable it too
 ai default=read {
     level "system.nfgraph" edit
 }

@@ -14,12 +14,12 @@ inport e quantity="x" {
     doc "Control error."
 }
 outport u from="sum.out" {
-    at 440 80
+    at 600 67
     doc "Command."
 }
 
 block i module=int_f {
-    at 220 130
+    at 260 130
     arg schedule=loop
     input in from="i_gain.out"
 }
@@ -36,7 +36,7 @@ block p module=mul_f {
     input b param=kp
 }
 block sum module=add_f {
-    at 340 60
+    at 420 57
     arg schedule=loop
     input a from="p.out"
     input b from="i.out"

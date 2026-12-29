@@ -1,4 +1,4 @@
-// Tests a control loop by itself: the graph of the scenario has the controller and the plant
+// Tests a control loop by itself: the graph of the scenario has the controller and the plant, which runs after it
 nodeflight-scenario version=1
 doc "The loop settles within 2 % in 0.5 s, with an overshoot below 10 %."
 
@@ -9,6 +9,7 @@ test "loop_test"
 duration 1.0
 
 schedule loop frequency=1000 priority=4
+schedule plant frequency=1000 priority=3
 param "ctrl/ki" 20.0
 param "ctrl/kp" 10.0
 param "plant/gain" 2.0

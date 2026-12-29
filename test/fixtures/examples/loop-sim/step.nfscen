@@ -1,4 +1,4 @@
-// The top graph has the simulation modules itself: the name of its sim_in is the signal of the stimulus
+// The top graph has the simulation modules itself: the name of its sim_in_f is the signal of the stimulus
 nodeflight-scenario version=1
 doc "Step of the setpoint from 0 to 1 at 0.1 s; the plant settles within 2 % in 0.5 s, overshoot below 10 %."
 

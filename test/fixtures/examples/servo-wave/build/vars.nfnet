@@ -1,5 +1,5 @@
-# Compiled by nf 0.1.0 from servo-wave.nfproj; do not edit
-# Values from tuning.nfvars, else the default of the declaration
+# Compiled by nfbuild 0.1.0 from servo-wave.nfproj; do not edit
+# Values from variables.nfvars, else the default of the declaration
 
 begin vars 0.1
 #@ origin nf-wave/sine_gen.nfgraph param=amp instance=gen

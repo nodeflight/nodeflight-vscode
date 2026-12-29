@@ -1,4 +1,4 @@
-// Tuning of the bench; NFCP PARAM SET changes the values live, nfdevice pull writes them back here
+// Variables of the bench; NFCP PARAM SET changes the values live, nfdevice pull writes them back here
 nodeflight-vars version=1
 
 value gen_amp 1.0

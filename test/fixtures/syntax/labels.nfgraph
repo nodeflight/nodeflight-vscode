@@ -1,0 +1,111 @@
+// Written by hand for the grammar tests: the top graph of the bench with a label at the filtered value
+nodeflight-graph version=1
+doc "Sine on slow (100 Hz) into a first-order low-pass on fast (1 kHz); the period of fast, the sine and the filtered value go to the log."
+
+schedule fast priority=4
+schedule slow priority=2
+
+param gen_omega type=float quantity="angle/time" default=6.2831855 min=-1000.0 max=1000.0 {
+    doc "Angular frequency of the sine in rad/s; 2 pi is 1 Hz."
+}
+param gen_amp type=float quantity="1" default=1.0 min=-100.0 max=100.0 {
+    doc "Amplitude of the sine."
+}
+param gen_offset type=float quantity="1" default=0.0 min=-100.0 max=100.0 {
+    doc "Offset of the sine."
+}
+param lp_gain type=float quantity="1/time" default=10.0 min=0.0 max=500.0 {
+    doc "Gain of the low-pass in 1/s; cut-off lp_gain / (2 pi) Hz, stable below 2000."
+}
+param tf_scale type=float quantity="1" default=1000000.0 {
+    doc "Seconds to microseconds, for the 0.001 resolution of print_f."
+}
+
+label filtered from="lp.out" {
+    at 1180 20
+    doc "Filtered value of the low-pass."
+    tag log {
+        at 1180 40
+    }
+    tag back {
+        at 700 150 orient=left
+    }
+}
+
+block dt module=print_f {
+    at 360 280
+    arg schedule=fast every=1000
+    input in from="tf_us.out"
+}
+block fast_src module=sch_timer {
+    at 40 380
+    arg timer=bench_tim schedule=fast frequency=1000
+}
+block filt module=print_f {
+    at 1240 67
+    arg schedule=slow every=10
+    input in from="filtered.log"
+}
+block gen module=add_f {
+    at 520 60
+    arg schedule=slow
+    input a from="gen_amp_m.out"
+    input b param=gen_offset
+}
+block gen_amp_m module=mul_f {
+    at 360 60
+    arg schedule=slow
+    input a from="gen_sin.out"
+    input b param=gen_amp
+}
+block gen_ph module=int_wrap_f {
+    at 40 60
+    arg schedule=slow min=-3.1415927 max=3.1415927
+    input in param=gen_omega
+}
+block gen_sin module=sin_f {
+    at 200 60
+    arg schedule=slow
+    input in from="gen_ph.out"
+}
+block lp module=int_f {
+    at 1040 67
+    arg schedule=fast
+    input in from="lp_rate.out"
+}
+// The feedback of the low-pass comes from a tag of the label
+block lp_err module=sub_f {
+    at 720 67
+    arg schedule=fast
+    input pos from="gen.out"
+    input neg from="filtered.back"
+}
+block lp_rate module=mul_f {
+    at 880 67
+    arg schedule=fast
+    input a from="lp_err.out"
+    input b param=lp_gain
+}
+block sine module=print_f {
+    at 720 200
+    arg schedule=slow every=10
+    input in from="gen.out"
+}
+block slow_src module=sch_decim {
+    at 200 380
+    arg schedule_in=fast schedule_out=slow decimation_factor=10 out_frequency=100
+}
+block tf module=time_diff_f {
+    at 40 280
+    arg schedule=fast
+}
+block tf_us module=mul_f {
+    at 200 280
+    arg schedule=fast
+    input a from="tf.out"
+    input b param=tf_scale
+}
+
+note "Low-pass: lp = int(lp_gain * (gen - lp)). lp_err reads lp.out of the run before." {
+    at 720 260
+}

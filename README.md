@@ -194,7 +194,7 @@ npm test          # needs neither VS Code nor the NodeFlight programs
 
 `npm run vscode:prepublish` builds the minified bundle. Packaging tools run it by themselves.
 
-The copies of NodeFlight files in `test/fixtures/` serve as samples for the grammar tests. `test/fixtures-output/` holds output of `nfbuild` and `nfutil check` as samples for the problem matcher.
+The copies of NodeFlight files in `test/fixtures/` serve as samples for the grammar tests; those in `test/fixtures/syntax/` are written by hand. `test/fixtures-output/` holds output of `nfbuild` and `nfutil check` as samples for the problem matcher.
 
 ## Licence
 

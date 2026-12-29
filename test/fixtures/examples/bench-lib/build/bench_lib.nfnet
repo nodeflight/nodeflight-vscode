@@ -1,5 +1,4 @@
-# Compiled by nf 0.1.0 from bench-lib.nfproj; do not edit
-# Flattened: an instance gen of wave/sine_gen gives gen/ph, gen/sin, gen/amp, gen/add
+# Compiled by nfbuild 0.1.0 from bench-lib.nfproj; do not edit
 
 begin bench_lib 0.1
 
