@@ -15,6 +15,7 @@ Registers the NodeFlight file kinds, highlights them, connects them to the langu
 | `.nfman` | Build manifest | `nodeflight-kdl` |
 | `.nfcat` | Catalog | `nodeflight-kdl` |
 | `.nfmod` | Module descriptions | `nodeflight-kdl` |
+| `.nfsym` | Symbols of modules | `nodeflight-kdl` |
 | `.nfunits` | Units | `nodeflight-kdl` |
 | `.nfboard` | Board metadata | `nodeflight-kdl` |
 | `.nfperiph` | Peripheral types | `nodeflight-kdl` |
@@ -23,7 +24,7 @@ Registers the NodeFlight file kinds, highlights them, connects them to the langu
 
 ## Highlighting
 
-- `nodeflight-kdl`: node names, declared names, properties, strings, numbers, `#true` and `#false`, `//` comments, and references to blocks and inports in `from=`, `record` and `assert`. Constructs outside the KDL subset of NodeFlight are marked as invalid.
+- `nodeflight-kdl`: node names, declared names, properties, strings, numbers, `#true` and `#false`, `//` comments, and references to blocks and inports in `from=`, `record`, `stimulus` and `check`. Constructs outside the KDL subset of NodeFlight are marked as invalid.
 - `nodeflight-netlist`: instruction words, `#` comment lines, `#@` annotations, links, `@` parameter references, numbers and quoted parts of words.
 
 ## Language server

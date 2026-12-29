@@ -83,6 +83,21 @@ const cases: [name: string, source: string, expected: Expectation[]][] = [
   ["param with a hierarchical name", 'param "ctrl/ki" 20.0\nparam lp_gain 20.0', [
     ["param", tag], ["ctrl/ki", `${parameter} ${string}`], ["20.0", number], ["param", tag], ["lp_gain", declared], ["20.0", number],
   ]],
+  ["symbol", 'nodeflight-symbols version=1\nsymbol gain width=80 height=40 {\n    polygon -40 -20 -40 20 40 0\n    origin -12 0\n    param-name 0 0\n    port neg text="−" side=bottom\n}', [
+    ["nodeflight-symbols", "keyword.control"], ["symbol", tag], ["gain", declared], ["width", key], ["80", number],
+    ["polygon", tag], ["-40", number], ["origin", tag], ["-12", number], ["param-name", `${tag} !entity.name.function`],
+    ["0", number], ["port", tag], ["neg", declared], ["text", key], ['"−"', string], ["side", key], ["bottom", bare],
+  ]],
+  ["symbols of a module", "symbol gain when=param", [["symbol", tag], ["gain", declared], ["when", key], ["param", bare]]],
+  ["units and vectors", 'arg f type=float size=4 quantity="angle/time" unit="Hz"\noutput o unit="rpm"', [
+    ["arg", tag], ["f", declared], ["type", key], ["float", "support.type"], ["size", key], ["4", number],
+    ["unit", key], ['"Hz"', string], ["unit", `${key} !entity.name`], ['"rpm"', string],
+  ]],
+  ["pauses and limits of a scenario", 'schedule radio frequency=100 {\n    pause after=0.5 until=0.8\n}\nswitch 0.1 from=#false\nholds #false after=0.4\nchanges 0.2 from=#false within=0.0', [
+    ["schedule", tag], ["radio", declared], ["pause", tag], ["after", key], ["0.5", number], ["until", key],
+    ["switch", tag], ["0.1", number], ["from", key], ["#false", "constant.language"], ["holds", tag],
+    ["#false", "constant.language"], ["changes", tag], ["0.2", number], ["within", key],
+  ]],
   ["value node", 'value "gen/amp" 1.0\nvalue gen_amp 1.0', [
     ["value", tag], ["gen/amp", `${parameter} ${string}`], ["1.0", number], ["gen_amp", `${parameter} !entity`],
   ]],

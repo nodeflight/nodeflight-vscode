@@ -52,6 +52,7 @@
           ".nfman",
           ".nfcat",
           ".nfmod",
+          ".nfsym",
           ".nfunits",
           ".nfboard",
           ".nfperiph",

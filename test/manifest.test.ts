@@ -16,8 +16,8 @@ test("extensions of the languages", () => {
     Object.fromEntries(languages.map((language) => [language.id, language.extensions])),
     {
       "nodeflight-kdl": [
-        ".nfproj", ".nflib", ".nfgraph", ".nfhw", ".nfvars", ".nfscen", ".nfman", ".nfcat", ".nfmod", ".nfunits",
-        ".nfboard", ".nfperiph", ".nfchip",
+        ".nfproj", ".nflib", ".nfgraph", ".nfhw", ".nfvars", ".nfscen", ".nfman", ".nfcat", ".nfmod", ".nfsym",
+        ".nfunits", ".nfboard", ".nfperiph", ".nfchip",
       ],
       "nodeflight-netlist": [".nfnet"],
     },
